@@ -1,24 +1,40 @@
-# IGNIX Esports
+# Ignix Esports
 
-A responsive Free Fire tournament registration website built as a single-page HTML project.
+Installable web app (PWA) for a Free Fire MAX tournament platform.
+**This is a demo:** no real money, no SMS, no server.
 
 ## Files
 
-- `index.html` — website UI, styles, and browser-side demo interactions.
-- `netlify.toml` — Netlify static-site deployment configuration.
-- `.gitignore` — ignores common local/editor files.
+- `index.html`: the whole app (landing page, login, screens, styles and logic)
+- `manifest.webmanifest`: install name, colours and icons
+- `sw.js`: service worker that keeps an offline copy
+- `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`: app icons
+- `netlify.toml`: Netlify static-site settings
 
-## Deploy on Netlify
+No build step and no packages to install.
 
-1. In Netlify, choose **Add new project → Import an existing project**.
-2. Connect/select this GitHub repository.
-3. Set the publish directory to `.` (repository root). No build command is required.
-4. Deploy. Future commits to the linked branch can trigger automatic deploys.
+## How it behaves
 
-## Important
+- In a browser: a landing page with a **Download App** button.
+- Installed on the home screen: opens straight into login or the app.
+- Login: any valid Indian mobile number. The code is shown on screen.
+- Data is saved in the browser (`localStorage` key `ignix_demo_v1`), separately on each device.
+- Admin panel: Profile → Admin panel (demo). It has no password.
+- Private tournament code: `IGNIX1`
 
-The wallet/login behavior in this demo is browser-side only. It is not a real payment system, secure authentication, or server-backed tournament service. Do not use it to collect real payments or sensitive account information.
+## Not built yet
 
-## Local preview
+Server, shared database, real OTP, payments and secure admin login.
+Do not use this to collect real payments or sensitive information.
 
-Open `index.html` in a browser. For a local static server, you can run `python -m http.server 8000` from the repository folder and visit `http://localhost:8000`.
+## For anyone editing (people or AI tools)
+
+- Keep the files in the top level; the app expects them there.
+- Pass any user-typed text through `esc()` before showing it.
+- Keep the demo labels until there is a real backend.
+- If you add or rename a file the app needs offline, update `FILES` and `CACHE` in `sw.js`.
+- Test locally with `python -m http.server 8000`, then open `http://localhost:8000`.
+
+## Live copy
+
+https://ignix-esports-app.vercel.app was uploaded to Vercel by hand. It does not update when this repository changes.

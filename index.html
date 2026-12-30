@@ -2,38 +2,716 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGNIX Esports | Free Fire Tournament</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ignix Esports</title>
+<meta name="claude:search" content="A demo of a mobile Free Fire MAX tournament app. Players sign in with an on-screen demo code, join sample matches with demo coins, and use a wallet, leaderboard and profile. It includes a demo admin panel in a red and white phone layout.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070a09">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ignix">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Rajdhani,sans-serif}body{background:#0a0a0f;color:#fff;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 5%;background:linear-gradient(120deg,#ff6b00,#ff0040);box-shadow:0 4px 24px #ff6b0055}.logo{font:900 1.5rem Orbitron,sans-serif;letter-spacing:1px}.user-info{display:flex;align-items:center;gap:12px}.btn{border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;color:white;background:linear-gradient(135deg,#ff6b00,#ff0040)}nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#14141f;padding:14px}.nav-btn{padding:9px 20px;border:1px solid #333;border-radius:24px;background:transparent;color:#aaa;font-weight:700;cursor:pointer}.nav-btn.active,.nav-btn:hover{background:#ff6b00;color:white;border-color:#ff6b00}main{max-width:1180px;margin:auto;padding:30px 20px}.page{display:none}.page.active{display:block;animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}h2{color:#ff6b00;font-size:1.8rem;margin-bottom:20px}.tournament-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}.card{position:relative;background:#1a1a2e;border:1px solid #2a2a4a;border-radius:14px;padding:22px;overflow:hidden;transition:.25s}.card:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#ff6b00,#ff0040)}.card:hover{transform:translateY(-4px);border-color:#ff6b00;box-shadow:0 10px 28px #ff6b0030}.card h3{font-size:1.4rem;margin:8px 0}.mode{display:inline-block;background:#ff0040;border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700}.info{display:flex;justify-content:space-between;gap:10px;color:#aaa;margin:12px 0}.prize{color:#ffd700;font-size:1.15rem;font-weight:700}.register{width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;background:linear-gradient(135deg,#00c853,#00e676);color:white;font-weight:700;cursor:pointer}.register:disabled{background:#444;cursor:not-allowed}.wallet{max-width:420px;margin:auto;text-align:center;padding:28px;background:linear-gradient(135deg,#1a1a2e,#2a2a4a);border:2px solid #ff6b00;border-radius:16px}.wallet h1{color:#00e676;font-size:3rem;margin:16px}.leaderboard{display:flex;flex-direction:column;gap:10px}.leader{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#1a1a2e;padding:16px;border-radius:10px}.rank{color:#ffd700;font-size:1.4rem;font-weight:900}.modal{display:none;position:fixed;inset:0;z-index:10;background:#000c;backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}.modal.active{display:flex}.modal-box{position:relative;width:100%;max-width:440px;background:#1a1a2e;border:2px solid #ff6b00;border-radius:16px;padding:26px}.close{position:absolute;right:15px;top:8px;font-size:28px;color:#aaa;cursor:pointer}.form{display:flex;flex-direction:column;gap:12px;margin-top:15px}.form input{padding:12px;border:1px solid #333;border-radius:8px;background:#0a0a0f;color:#fff;font-size:1rem}.fee{color:#ffd700;font-weight:700}.note{color:#999;font-size:.9rem;margin-top:12px;text-align:center}@media(max-width:600px){header{padding:14px}.logo{font-size:1.05rem}main{padding:22px 14px}.nav-btn{padding:8px 14px}}
+:root{--p:#ef3b2d;--bg:#f8f9fa;--g:#6b7280;--gold:#f5b916;--grn:#16a34a;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#181818;display:flex;justify-content:center;min-height:100vh;color:#111827;overscroll-behavior-y:contain}
+button{cursor:pointer;color:inherit;border:none;background:none;font-size:inherit}
+input,textarea,select{color:#111827;background:#fff}
+.app{width:100%;max-width:430px;background:var(--bg);min-height:100vh;position:relative;overflow-x:hidden}
+.hide{display:none!important}
+.logo{width:38px;height:38px;background:var(--p);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.link{color:var(--p);font-weight:600}
+
+#land{background:radial-gradient(circle at top right,#10231c,#070a09 60%);color:#fff;min-height:100vh}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:rgba(10,14,12,.9);border-bottom:1px solid #1a211f}
+.hero{padding:36px 24px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.badge{border:1px solid #2e3835;background:rgba(255,255,255,.03);padding:8px 16px;border-radius:99px;font-size:13px;color:#ff6b5e;margin-bottom:26px}
+.hero h1{font-size:33px;font-weight:800;line-height:1.25;margin-bottom:18px}
+.hero p{color:#9ca3af;font-size:15px;line-height:1.6;max-width:330px;margin-bottom:26px}
+.dl{background:var(--p);color:#fff;padding:14px 26px;border-radius:10px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(239,59,45,.4)}
+.hero small{color:#9ca3af;font-size:12px;margin-top:12px;line-height:1.5}
+.feats{padding:16px 20px 30px;display:flex;flex-direction:column;gap:14px}
+.fc{background:rgba(18,23,21,.85);border:1px solid #1f2725;border-radius:14px;padding:18px 20px}
+.fc span{font-size:13px;color:#9ca3af;display:block;margin-bottom:5px}
+.fc strong{font-size:18px}
+.lf{background:#0e1110;border-top:1px solid #1c2220;padding:30px 24px 40px;color:#9ca3af;font-size:14px}
+.lf .brand{color:#fff}
+.fcols{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;margin-top:24px}
+.fcols h4{font-size:13px;margin-bottom:12px}
+.fcols ul{list-style:none;display:flex;flex-direction:column;gap:11px;color:#d1d5db;overflow-wrap:anywhere}
+.fcols li button{text-align:left}
+
+.auth{background:#fff;min-height:100vh;padding:40px 24px}
+.back{width:36px;height:36px;border-radius:50%;background:#f3f4f6;font-size:18px;flex:none}
+.auth>.back{margin-bottom:18px}
+.ab{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:34px}
+.ab .logo{border-radius:12px;width:42px;height:42px}
+.at{font-size:24px;margin-bottom:8px}
+.as{color:var(--g);font-size:14px;margin-bottom:22px;line-height:1.5}
+.pbox{display:flex;align-items:center;border:1.5px solid #111827;border-radius:10px;padding:12px 14px;margin:8px 0 12px}
+.pbox span{font-weight:600;padding-right:12px;border-right:1px solid #e5e7eb;margin-right:12px}
+.pbox input{border:none;outline:none;font-size:16px;width:100%}
+.err{color:#b91c1c;font-size:13px;min-height:18px;margin-bottom:8px}
+.btn{width:100%;background:var(--p);color:#fff;padding:15px;border-radius:10px;font-size:16px;font-weight:600}
+.btn.alt{background:#fff;color:#111827;border:1px solid #d1d5db}
+.btn.sm{padding:10px;font-size:13px}
+.otps{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px}
+.otps input{width:100%;max-width:48px;height:54px;border:1.5px solid #d1d5db;border-radius:10px;text-align:center;font-size:20px;font-weight:700}
+.otps input:focus{border-color:var(--p);outline:none}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.5;margin:8px 0 12px}
+
+.demo{background:#fff7ed;color:#9a3412;font-size:11px;font-weight:700;text-align:center;padding:7px 12px;border-bottom:1px solid #fed7aa}
+#main{padding-bottom:84px}
+.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.ui{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.ui>span:last-child{min-width:0}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1f2937;color:#fff;font-weight:700;flex:none}
+.ui small{display:block;font-size:11px;color:var(--g)}
+.ui strong{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.tc{display:flex;align-items:center;gap:10px;flex:none}
+.esp{display:flex;align-items:center;gap:6px;border:1px solid #e5e7eb;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:600;color:#374151}
+.sw{width:30px;height:16px;background:#d1d5db;border-radius:99px;position:relative;display:inline-block}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;background:#fff;border-radius:50%}
+.sw.on{background:var(--p)}
+.sw.on::after{left:16px}
+.wb{width:34px;height:34px;border-radius:50%;background:#fff1f0;border:1px solid #fee2e2}
+.tabs{display:flex;gap:18px;padding:10px 16px;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;white-space:nowrap}
+.tab{font-size:13px;font-weight:600;color:var(--g);padding:2px 0 7px;border-bottom:2.5px solid transparent;flex:none}
+.tab.act{color:var(--p);border-bottom-color:var(--p)}
+.list{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.mc{background:#fff;border-radius:14px;padding:14px 14px 42px;border:1px solid #e5e7eb;position:relative;overflow:hidden}
+.mt{display:flex;gap:6px;margin-bottom:10px}
+.mt span{background:#f3f4f6;color:#374151;font-size:10px;font-weight:700;padding:4px 8px;border-radius:5px}
+.mb{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left}
+.mi{flex:1;display:block;min-width:0}
+.mtitle{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.pr{font-size:12px;color:var(--g);display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.coin{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--gold);color:#fff;border-radius:50%;font-size:11px;font-weight:800;flex:none}
+.pa{color:var(--p);font-weight:700;font-size:15px}
+.pb{display:block;height:5px;background:#e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.pf{display:block;height:100%;background:var(--p)}
+.mf{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--g)}
+.red{color:var(--p)}
+.mw{width:100px;display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.mthumb{width:100px;height:88px;border-radius:10px;background:linear-gradient(135deg,#1f2937,#7f1d1d);display:flex;align-items:center;justify-content:center;font-size:34px}
+.mtime{font-size:10px;color:var(--g);margin-top:6px;text-align:right}
+.jb{position:absolute;bottom:0;right:0;background:var(--p);color:#fff;font-size:12px;font-weight:700;padding:9px 24px 9px 30px;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.jb.off{background:#9ca3af}
+.jb.done{background:var(--grn)}
+
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:20}
+.ni{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--g);font-weight:500}
+.ni span{font-size:18px}
+.ni.act{color:var(--p);font-weight:600}
+.subh{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e5e7eb;font-weight:700;font-size:16px}
+.prof{background:#fff;padding:24px 16px;text-align:center;border-bottom:8px solid #f3f4f6}
+.prof .av{margin-bottom:10px}
+.pn{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.pt{font-size:13px;color:var(--g);margin:4px 0 12px}
+.pp{display:inline-flex;gap:6px;border:1px solid #e5e7eb;padding:6px 14px;border-radius:99px;font-size:13px;color:#374151}
+.bg{background:#fff;margin:14px 16px;border-radius:12px;border:1px solid #e5e7eb;display:grid;grid-template-columns:1fr 1fr;padding:14px}
+.bb{text-align:left}
+.bb+.bb{border-left:1px solid #e5e7eb;padding-left:14px}
+.bb small{font-size:12px;color:var(--g);display:block}
+.bb span.v{font-size:18px;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:6px}
+.ml{background:#fff;margin:14px 16px;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden}
+.mit{width:100%;padding:15px 16px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f3f4f6;font-size:14px;text-align:left}
+.mit:last-child{border-bottom:none}
+.wc{background:#fff;margin:14px 16px;border-radius:12px;border:1px solid #e5e7eb;padding:16px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.big{font-size:26px;font-weight:800;margin:6px 0 14px}
+.muted{font-size:12px;color:var(--g)}
+.ws{border-top:1px solid #e5e7eb;padding-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--g)}
+.ws strong{display:block;color:#111827;font-size:14px;margin-top:4px}
+label{display:block;font-size:12px;font-weight:600;color:#374151}
+.ain{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;margin:6px 0 12px}
+textarea.ain{resize:vertical;min-height:90px}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.qb{border:1px solid #e5e7eb;background:#fff;padding:9px 4px;border-radius:8px;font-size:12px;font-weight:600}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.lh2{background:#fff;display:flex;justify-content:space-around;padding:10px;border-bottom:1px solid #e5e7eb}
+.pod{background:#fff;margin:14px 16px;border-radius:12px;border:1px solid #e5e7eb;padding:18px 12px}
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.prizes div{background:#fff3e0;border-radius:10px;padding:10px;font-size:12px}
+.prizes strong{display:block;color:var(--p);margin-top:4px}
+.pr2{display:flex;justify-content:space-around;align-items:flex-end;margin-top:18px;text-align:center}
+.pu{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;width:33%;overflow-wrap:anywhere}
+.pu .av{border:3px solid var(--gold)}
+.rk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:13px}
+.rk:last-child{border-bottom:none}
+.rk>div{flex:1;min-width:0;font-weight:600}
+.rk small{display:block;color:var(--grn);font-weight:400}
+.empty{text-align:center;padding:80px 30px;color:var(--g);font-size:14px}
+.empty h4{color:#111827;font-size:16px;margin-bottom:6px}
+
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sbox{background:#fff;width:100%;max-width:430px;border-radius:18px 18px 0 0;padding:18px 18px 26px;max-height:85vh;overflow:auto;font-size:14px;line-height:1.6;position:relative}
+.sbox h3{font-size:17px;margin:0 36px 10px 0}
+.sbox p{margin-bottom:10px}
+.x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#f3f4f6}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:60;width:max-content;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="logo">🔥 IGNIX ESPORTS</div><div id="userInfo" class="user-info"><button class="btn" id="loginBtn">Login</button></div></header>
-<nav><button class="nav-btn active" data-page="tournaments">Tournaments</button><button class="nav-btn" data-page="myMatches">My Matches</button><button class="nav-btn" data-page="wallet">Wallet</button><button class="nav-btn" data-page="leaderboard">Leaderboard</button></nav>
-<main>
-<section id="tournaments" class="page active"><h2>Upcoming Tournaments</h2><div id="tournamentList" class="tournament-list"></div></section>
-<section id="myMatches" class="page"><h2>My Registered Matches</h2><div id="myMatchList" class="tournament-list"></div></section>
-<section id="wallet" class="page"><h2>My Wallet</h2><div class="wallet"><p>Demo balance (not real money)</p><h1>₹<span id="walletBalance">100</span></h1><button class="btn" id="addMoneyBtn">Add Demo Credits</button></div><p class="note">This sample wallet is stored locally in your browser. It does not accept or send payments.</p></section>
-<section id="leaderboard" class="page"><h2>Leaderboard</h2><div id="leaderboardList" class="leaderboard"></div></section>
-</main>
-<div id="regModal" class="modal"><div class="modal-box"><span class="close" id="closeModal">&times;</span><h2>Register for Tournament</h2><form id="regForm" class="form"><input type="hidden" id="tournId"><input id="ffUid" inputmode="numeric" placeholder="Free Fire UID (8–12 digits)" required><input id="inGameName" placeholder="In-Game Name" required><input id="teamName" placeholder="Team Name (optional)"><p class="fee">Demo entry fee: ₹<span id="entryFee"></span></p><button class="btn" type="submit">Register (Demo)</button></form></div></div>
+<div class="app">
+
+  <div id="land">
+    <header class="lh">
+      <div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+      <button style="font-size:24px" data-act="menu" aria-label="Menu">☰</button>
+    </header>
+    <section class="hero">
+      <div class="badge">✨ India's Best Esports Platform</div>
+      <h1>BUILT FOR THE<br>GAMING<br>ECOSYSTEM</h1>
+      <p>Join Ignix Esports for the ultimate mobile battle royale experience, designed for skillful players seeking competitive gaming and thrilling tournaments.</p>
+      <button class="dl" data-act="download">⬇️ Download App</button>
+      <small>Installs on your home screen and opens like an app.<br>Demo build: no real money is taken or paid.</small>
+    </section>
+    <section class="feats">
+      <div class="fc"><span>Experience</span><strong>Fast</strong></div>
+      <div class="fc"><span>Support</span><strong>Responsive</strong></div>
+      <div class="fc"><span>Focus</span><strong>Players first</strong></div>
+    </section>
+    <footer class="lf">
+      <div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+      <p style="line-height:1.6;margin-top:12px;font-size:13.5px">Ignix Esports is India's premier mobile battle royale platform, offering competitive gaming, thrilling tournaments, and a vibrant community for skillful players. Join us for the ultimate esports experience!</p>
+      <div class="fcols">
+        <div><h4>LINKS</h4><ul>
+          <li><button data-act="top">Home</button></li>
+          <li><button data-act="policy" data-v="privacy">Privacy Policy</button></li>
+          <li><button data-act="policy" data-v="terms">Terms &amp; Conditions</button></li>
+          <li><button data-act="policy" data-v="refund">Refund Policy</button></li>
+          <li><button data-act="policy" data-v="contact">Contact Us</button></li>
+        </ul></div>
+        <div><h4>CONTACT</h4><ul><li>support@ignixesports.com</li></ul></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="login" class="auth hide">
+    <button class="back" id="loginBack" data-act="land" aria-label="Back">←</button>
+    <div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+    <h2 class="at">Log in or sign up</h2>
+    <p class="as">Enter your mobile number to get a one-time code.</p>
+    <label for="ph">Mobile number</label>
+    <div class="pbox"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="10"></div>
+    <div class="err" id="pherr" role="alert"></div>
+    <button class="btn" data-act="sendOtp">Continue</button>
+  </div>
+
+  <div id="otp" class="auth hide">
+    <button class="back" data-act="toLogin" aria-label="Back">←</button>
+    <div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+    <h2 class="at">Enter the code</h2>
+    <p class="as">Number: <b id="pd"></b> <button class="link" data-act="toLogin">Change</button></p>
+    <div class="note">Demo mode: no SMS is sent. Your code is <b id="code"></b></div>
+    <div class="otps">
+      <input inputmode="numeric" aria-label="Digit 1"><input inputmode="numeric" aria-label="Digit 2"><input inputmode="numeric" aria-label="Digit 3"><input inputmode="numeric" aria-label="Digit 4"><input inputmode="numeric" aria-label="Digit 5"><input inputmode="numeric" aria-label="Digit 6">
+    </div>
+    <div class="err" id="otperr" role="alert"></div>
+    <p class="as" id="resend"></p>
+    <button class="btn" data-act="verify">Verify &amp; continue</button>
+  </div>
+
+  <div id="main" class="hide">
+    <div class="demo">DEMO · sample matches and players · no real money</div>
+    <div id="view"></div>
+    <nav class="nav">
+      <button class="ni" data-act="nav" data-r="home"><span>🏠</span>Home</button>
+      <button class="ni" data-act="nav" data-r="matches"><span>🏆</span>My Matches</button>
+      <button class="ni" data-act="nav" data-r="board"><span>📊</span>Leaderboard</button>
+      <button class="ni" data-act="nav" data-r="profile"><span>👤</span>Profile</button>
+    </nav>
+  </div>
+</div>
+
+<div id="sheet" class="hide"><div class="sbox" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Close">✕</button><div id="sbody"></div></div></div>
+<div id="toast" class="hide" role="status"></div>
+
 <script>
-const tournaments=[{id:"t1",title:"Solo Battle Royale",mode:"Solo",map:"Bermuda",prize:500,entryFee:20,startTime:"Dec 31, 2026 · 8:00 PM",maxPlayers:48,registered:12},{id:"t2",title:"Squad Clash",mode:"Squad",map:"Purgatory",prize:2000,entryFee:100,startTime:"Jan 1, 2027 · 6:00 PM",maxPlayers:12,registered:5},{id:"t3",title:"Duo Deathmatch",mode:"Duo",map:"Kalahari",prize:1000,entryFee:50,startTime:"Jan 2, 2027 · 9:00 PM",maxPlayers:24,registered:18}];
-let user=JSON.parse(localStorage.getItem("ignix_user")||"null"),regs=JSON.parse(localStorage.getItem("ignix_regs")||"[]"),wallet=Number(localStorage.getItem("ignix_wallet")||100),current=null;
-function renderUser(){const box=document.getElementById("userInfo");box.innerHTML=user?'<span>👤 '+escapeHTML(user.name)+'</span><button class="btn" id="logoutBtn">Logout</button>':'<button class="btn" id="loginBtn">Login</button>';const b=document.getElementById(user?"logoutBtn":"loginBtn");b.onclick=()=>{if(user){user=null;localStorage.removeItem("ignix_user");renderUser()}else{let name=prompt("Enter a display name:");if(name&&name.trim()){user={name:name.trim(),id:"u"+Date.now()};localStorage.setItem("ignix_user",JSON.stringify(user));renderUser()}}}}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav-btn,.page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");if(b.dataset.page==="myMatches")loadMatches();if(b.dataset.page==="wallet")loadWallet()});
-function renderTournaments(){const list=document.getElementById("tournamentList");list.innerHTML="";tournaments.forEach(t=>{const card=document.createElement("div");card.className="card";card.innerHTML='<span class="mode">'+escapeHTML(t.mode)+'</span><h3>'+escapeHTML(t.title)+'</h3><div class="info"><span>🗺️ '+escapeHTML(t.map)+'</span><span>👥 '+t.registered+'/'+t.maxPlayers+'</span></div><div class="info">🕐 '+escapeHTML(t.startTime)+'</div><div class="prize">🏆 Prize pool: ₹'+t.prize+'</div><div class="info">Demo entry: ₹'+t.entryFee+'</div><button class="register">Register</button>';card.querySelector("button").onclick=()=>openModal(t);list.appendChild(card)})}
-function openModal(t){if(!user){alert("Please login first.");return}if(t.registered>=t.maxPlayers){alert("Tournament is full.");return}if(regs.some(r=>r.userId===user.id&&r.tournamentId===t.id)){alert("You are already registered.");return}current=t;document.getElementById("tournId").value=t.id;document.getElementById("entryFee").textContent=t.entryFee;document.getElementById("regModal").classList.add("active")}
-document.getElementById("closeModal").onclick=()=>document.getElementById("regModal").classList.remove("active");document.getElementById("regModal").onclick=e=>{if(e.target.id==="regModal")e.currentTarget.classList.remove("active")};
-document.getElementById("regForm").onsubmit=e=>{e.preventDefault();const uid=document.getElementById("ffUid").value.trim(),ign=document.getElementById("inGameName").value.trim(),team=document.getElementById("teamName").value.trim();if(!/^\d{8,12}$/.test(uid)){alert("Enter a valid UID with 8–12 digits.");return}if(wallet<current.entryFee){alert("Not enough demo credits.");return}wallet-=current.entryFee;tournaments.find(t=>t.id===current.id).registered++;regs.push({userId:user.id,userName:user.name,tournamentId:current.id,tournamentTitle:current.title,ffUid:uid,inGameName:ign,teamName:team,entryFee:current.entryFee,status:"Confirmed",date:new Date().toLocaleString()});localStorage.setItem("ignix_wallet",wallet);localStorage.setItem("ignix_regs",JSON.stringify(regs));alert("Demo registration confirmed!");document.getElementById("regModal").classList.remove("active");e.target.reset();renderTournaments();loadWallet();loadMatches()};
-function loadWallet(){document.getElementById("walletBalance").textContent=wallet}
-document.getElementById("addMoneyBtn").onclick=()=>{let n=Number(prompt("Add demo credits amount (₹):"));if(Number.isInteger(n)&&n>0&&n<100000){wallet+=n;localStorage.setItem("ignix_wallet",wallet);loadWallet()}else if(n)alert("Enter a valid positive amount.")};
-function loadMatches(){const box=document.getElementById("myMatchList");if(!user){box.innerHTML='<p>Please login to view matches.</p>';return}const mine=regs.filter(r=>r.userId===user.id);if(!mine.length){box.innerHTML='<p>No registrations yet. Join a tournament!</p>';return}box.innerHTML="";mine.forEach(r=>{const c=document.createElement("div");c.className="card";c.innerHTML='<span class="mode">'+escapeHTML(r.status)+'</span><h3>'+escapeHTML(r.tournamentTitle)+'</h3><div class="info">🎮 UID: '+escapeHTML(r.ffUid)+'</div><div class="info">👤 IGN: '+escapeHTML(r.inGameName)+'</div>'+(r.teamName?'<div class="info">👥 Team: '+escapeHTML(r.teamName)+'</div>':'')+'<div class="info">📅 '+escapeHTML(r.date)+'</div>';box.appendChild(c)})}
-function loadLeaderboard(){const rows=[["ProGamer99",45,15000],["FF_King",38,12000],["SniperX",30,9000],["BlazeFire",22,6000],["ShadowHunter",15,4000]],box=document.getElementById("leaderboardList");box.innerHTML=rows.map((p,i)=>'<div class="leader"><div><span class="rank">#'+(i+1)+'</span> '+escapeHTML(p[0])+'</div><div style="color:#00e676">'+p[1]+' wins</div><div style="color:#ffd700">₹'+p[2]+'</div></div>').join("")}
-renderUser();renderTournaments();loadWallet();loadLeaderboard();
+(() => {
+const KEY = 'ignix_demo_v1';
+const CATS = ['SOLO BR','SOLO PER KILL','DUO PER KILL','LONE WOLF'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = id => ($(id)?.value ?? '').trim();
+const whole = s => /^\d+$/.test(s) ? Number(s) : NaN;
+
+/* ---------- data ---------- */
+const M = (id,cat,title,fee,prize,perKill,slots,filled,time,code='') =>
+  ({id,cat,title,fee,prize,perKill,slots,filled,time,code,map:'BERMUDA',status:'upcoming',room:'',pass:''});
+const seed = () => ({
+  loggedIn:false,
+  user:{phone:'',name:'Player',ign:'',uid:''},
+  wallet:{deposit:0,winnings:0,bonus:0},
+  txns:[], joined:{}, withdrawals:[], tickets:[],
+  team:{name:'',members:''},
+  nextId:1010,
+  matches:[
+    M(1001,'SOLO BR','SOLO HUNTER',11,230,0,32,32,'Today, 06:30 PM'),
+    M(1002,'SOLO BR','NEW THUNDER',10,145,0,32,32,'Today, 07:00 PM'),
+    M(1003,'SOLO BR','SOLO SUPREME',11,310,0,32,7,'Today, 07:30 PM'),
+    M(1004,'SOLO BR','NEW THUNDER',10,145,0,32,14,'Today, 08:00 PM'),
+    M(1005,'SOLO PER KILL','SOLO SLAYER',10,200,5,48,20,'Today, 08:30 PM'),
+    M(1006,'SOLO PER KILL','KILL RUSH',15,350,8,48,5,'Tomorrow, 06:00 PM'),
+    M(1007,'DUO PER KILL','DUO STRIKERS',20,400,6,48,30,'Today, 09:00 PM'),
+    M(1008,'LONE WOLF','LONE WOLF 1V1',10,18,0,2,1,'Today, 09:30 PM'),
+    M(1009,'SOLO BR','FRIENDS CUP',0,50,0,16,4,'Tomorrow, 08:00 PM','IGNIX1')
+  ]
+});
+let S = seed();
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(seed(), JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const BOARD = {
+  week: [['RAWAT JI',3600],['Amardeep',2500],['Atikur',2400],['Krishna',2100],['Dynamoop',2000]],
+  month:[['Amardeep',11800],['RAWAT JI',11200],['Krishna',9400],['Atikur',8900],['Dynamoop',7600]],
+  all:  [['RAWAT JI',52000],['Krishna',41500],['Amardeep',39800],['Dynamoop',33000],['Atikur',28700]]
+};
+
+/* ---------- ui state ---------- */
+let screen = 'land', route = 'home', stack = [];
+let cat = 'SOLO BR', openOnly = false, mtab = 'upcoming', period = 'week';
+let otpCode = '', otpPhone = '', resendAt = 0, timer = null, toastTimer = null, resetArmed = false;
+
+function show(id) {
+  screen = id;
+  ['land','login','otp','main'].forEach(x => $(x).classList.toggle('hide', x !== id));
+  window.scrollTo(0, 0);
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hide');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hide'), 2800);
+}
+function sheet(html) { $('sbody').innerHTML = html; $('sheet').classList.remove('hide'); }
+const closeSheet = () => $('sheet').classList.add('hide');
+
+/* ---------- helpers ---------- */
+const spendable = () => S.wallet.deposit + S.wallet.winnings;
+const total = () => spendable() + S.wallet.bonus;
+const find = id => S.matches.find(m => m.id === Number(id));
+const filled = m => m.filled + (S.joined[m.id] ? 1 : 0);
+const left = m => Math.max(0, m.slots - filled(m));
+const addTxn = (label, amt, kind = '') => S.txns.unshift({label, amt, kind, t: Date.now()});
+const av = (name, size = 40) => `<span class="av" style="width:${size}px;height:${size}px">${esc((Array.from(name.trim())[0] || 'P').toUpperCase())}</span>`;
+const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+const empty = (h, p) => `<div class="empty"><h4>${h}</h4><p>${p}</p></div>`;
+const head = title => `<div class="subh"><button class="back" data-act="back" aria-label="Back">←</button>${title}</div>`;
+const menuItem = (label, r) => `<button class="mit" data-act="nav" data-r="${r}"><span>${label}</span><span>›</span></button>`;
+const topbar = toggle => `<div class="top">
+  <button class="ui" data-act="nav" data-r="profile">${av(S.user.name)}<span><small>Welcome back</small><strong>${esc(S.user.name)}</strong></span></button>
+  <div class="tc">${toggle ? `<button class="esp" data-act="toggleOpen" aria-pressed="${openOnly}">Open only<span class="sw ${openOnly ? 'on' : ''}"></span></button>` : ''}
+  <button class="wb" data-act="nav" data-r="wallet" aria-label="Wallet">💳</button></div></div>`;
+
+function card(m) {
+  const j = S.joined[m.id], l = left(m);
+  let label, cls = 'jb';
+  if (m.status === 'cancelled') { label = j ? 'REFUNDED' : 'CANCELLED'; cls = 'jb off'; }
+  else if (m.status === 'done') { label = j ? `WON 🪙 ${j.won}` : 'ENDED'; cls = j ? 'jb done' : 'jb off'; }
+  else if (j) { label = '✓ JOINED'; cls = 'jb done'; }
+  else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
+  else if (!l) { label = 'FULL'; cls = 'jb off'; }
+  else label = m.fee ? `🪙 ${m.fee} JOIN` : 'FREE JOIN';
+  const mode = m.cat.startsWith('DUO') ? 'DUO' : m.cat === 'LONE WOLF' ? '1V1' : 'SOLO';
+  return `<div class="mc">
+    <div class="mt"><span>${mode}</span><span>${m.map}</span><span>${m.slots} SLOTS</span></div>
+    <button class="mb" data-act="details" data-id="${m.id}">
+      <span class="mi">
+        <span class="mtitle">FREE FIRE MAX - ${esc(m.title)}</span>
+        <span class="pr">PRIZE POOL <span class="coin">c</span><span class="pa">${m.prize}</span>${m.perKill ? `<span>· ${m.perKill}/kill</span>` : ''}</span>
+        <span class="pb"><span class="pf" style="width:${Math.min(100, Math.round(filled(m) / m.slots * 100))}%"></span></span>
+        <span class="mf"><span>📋 #IGX${m.id}</span><span class="red">${l ? `${l} ${l === 1 ? 'spot' : 'spots'} left` : 'Full'}</span></span>
+      </span>
+      <span class="mw"><span class="mthumb">${m.cat === 'LONE WOLF' ? '🐺' : '🎮'}</span><span class="mtime">📅 ${esc(m.time)}</span></span>
+    </button>
+    <button class="${cls}" data-act="join" data-id="${m.id}">${label}</button>
+  </div>`;
+}
+
+/* ---------- views ---------- */
+const V = {
+  home() {
+    const list = S.matches.filter(m => m.cat === cat && !m.code && (m.status === 'upcoming' || m.status === 'live') && (!openOnly || (m.status === 'upcoming' && left(m) > 0)));
+    return topbar(true) + `<div class="tabs">${CATS.map(c => `<button class="tab ${c === cat ? 'act' : ''}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div>
+      <div class="list">${list.map(card).join('') || empty('No matches here', 'Try another category or turn off “Open only”.')}</div>`;
+  },
+  matches() {
+    const states = {upcoming:['upcoming'], live:['live'], played:['done','cancelled']}[mtab];
+    const list = S.matches.filter(m => S.joined[m.id] && states.includes(m.status));
+    return topbar(false) + `<div class="tabs">${[['upcoming','Upcoming'],['live','Live'],['played','Played']].map(([k,n]) => `<button class="tab ${k === mtab ? 'act' : ''}" data-act="mtab" data-v="${k}">${n}</button>`).join('')}</div>
+      ${list.length ? `<div class="list">${list.map(card).join('')}</div>` : empty('No matches here yet', 'Join a tournament from Home and it will show up here.')}`;
+  },
+  board() {
+    const since = period === 'week' ? Date.now() - 7 * 864e5 : period === 'month' ? Date.now() - 30 * 864e5 : 0;
+    const mine = S.txns.filter(x => x.kind === 'prize' && x.t >= since).reduce((a, x) => a + x.amt, 0);
+    const rows = BOARD[period].map(([n, s]) => ({n, s}));
+    if (mine > 0) rows.push({n: S.user.name, s: mine, you: true});
+    rows.sort((a, b) => b.s - a.s);
+    const rank = rows.findIndex(r => r.you) + 1;
+    const pod = i => `<div class="pu">${i === 0 ? '<span>👑</span>' : `<span>#${i + 1}</span>`}${av(rows[i].n, i === 0 ? 72 : 58)}<strong>${esc(rows[i].n)}</strong><span style="color:var(--grn)">🪙 ${fmt(rows[i].s)}</span></div>`;
+    const end = new Date(); end.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7)); end.setHours(0,0,0,0);
+    const hrs = Math.floor((end - Date.now()) / 36e5);
+    return topbar(false) + `<div class="lh2">${[['week','Weekly'],['month','Monthly'],['all','All time']].map(([k,n]) => `<button class="tab ${k === period ? 'act' : ''}" data-act="period" data-v="${k}">${n}</button>`).join('')}</div>
+      <div class="pod">
+        ${period === 'week' ? `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:15px">🎁 This week's prizes</b><span class="muted">⏱ Ends in ${Math.floor(hrs / 24)}d ${hrs % 24}h</span></div>
+        <div class="prizes"><div>1st place<strong>🪙 50</strong></div><div>2nd place<strong>🪙 25</strong></div><div>3rd place<strong>🪙 10</strong></div></div>` : `<b>${period === 'month' ? 'Monthly' : 'All-time'} leaders</b>`}
+        <div class="pr2">${pod(1)}${pod(0)}${pod(2)}</div>
+        <div class="muted" style="margin-top:18px;font-weight:700">RANKINGS (sample players)</div>
+        ${rows.slice(3).map((r, i) => `<div class="rk"><b>${i + 4}</b>${av(r.n, 34)}<div>${esc(r.n)}${r.you ? ' (You)' : ''}<small>🪙 ${fmt(r.s)} earned</small></div></div>`).join('')}
+      </div>
+      <div class="wc rk" style="border:1px solid #e5e7eb;padding:12px"><b class="red">${rank ? '#' + rank : '—'}</b>${av(S.user.name, 32)}<div>${esc(S.user.name)} (You)<small>🪙 ${mine} earned</small></div><span class="muted">${rank && rank <= 3 ? 'In the top 3' : 'Reach top 3'}</span></div>`;
+  },
+  profile() {
+    const u = S.user, p = u.phone;
+    return head('Profile') + `<div class="prof">${av(u.name, 78)}<div class="pn">${esc(u.name)}</div><div class="pt">${u.ign ? esc(u.ign) : 'No in-game name yet'}</div><div class="pp">📞 +91 ${esc(p.slice(0,5))} ${esc(p.slice(5))}</div></div>
+      <div class="bg">
+        <button class="bb" data-act="nav" data-r="wallet"><small>Total balance</small><span class="v">🪙 ${total()}</span></button>
+        <button class="bb" data-act="nav" data-r="wallet"><small>Winnings</small><span class="v"><span class="coin">c</span>${S.wallet.winnings}</span></button>
+      </div>
+      <div class="ml">${menuItem('👤 Account Settings','settings')}${menuItem('👥 My Esports Team','team')}${menuItem('🏆 Join Private Tournament','private')}${menuItem('👛 Withdrawals','withdraw')}${menuItem('💳 Transactions','txns')}${menuItem('❓ Customer Support','support')}</div>
+      <div class="ml">${menuItem('🛠 Admin panel (demo)','admin')}<button class="mit" data-act="logout"><span>🚪 Log out</span><span>›</span></button></div>
+      <p class="muted" style="text-align:center">Version 1.2.0 · Demo</p>`;
+  },
+  wallet() {
+    const w = S.wallet;
+    return head('Wallet') + `<div class="wc"><div class="muted">TOTAL BALANCE</div><div class="big">🪙 ${total()}</div>
+        <div class="ws"><div>Deposit<strong>🪙 ${w.deposit}</strong></div><div>Winnings<strong style="color:var(--grn)">🪙 ${w.winnings}</strong></div><div>Bonus<strong>🪙 ${w.bonus}</strong></div></div></div>
+      <div class="wc"><b>Add money</b><div class="note">Demo mode: no payment is taken. These coins have no cash value.</div>
+        <label for="amt">Amount</label><input class="ain" id="amt" type="number" inputmode="numeric" min="5" max="10000" value="10">
+        <div class="qg">${[50,100,200,500].map(v => `<button class="qb" data-act="quick" data-v="${v}">🪙 ${v}</button>`).join('')}</div>
+        <button class="btn" id="addBtn" data-act="add">Add 🪙 10 (demo)</button>
+        <div class="muted" style="text-align:center;margin-top:8px">Minimum 🪙 5 · Maximum 🪙 10000</div></div>
+      <div class="ml">${menuItem('↗ Withdraw winnings','withdraw')}${menuItem('🧾 Transaction history','txns')}</div>`;
+  },
+  withdraw() {
+    return head('Withdrawals') + `<div class="wc"><div class="muted">AVAILABLE WINNINGS</div><div class="big">🪙 ${S.wallet.winnings}</div>
+        <div class="note">Demo mode: this creates a request for the admin panel. No money moves and no bank or UPI details are needed.</div>
+        <label for="wamt">Amount (minimum 🪙 10)</label><input class="ain" id="wamt" type="number" inputmode="numeric">
+        <button class="btn" data-act="withdraw">Request withdrawal</button></div>
+      ${S.withdrawals.map(w => `<div class="wc"><b>🪙 ${w.amt}</b><div class="muted">${new Date(w.t).toLocaleString('en-IN')} · ${w.status}</div></div>`).join('')}`;
+  },
+  txns() {
+    return head('Transactions') + (S.txns.length
+      ? `<div class="ml">${S.txns.map(x => `<div class="mit"><span>${esc(x.label)}<br><span class="muted">${new Date(x.t).toLocaleString('en-IN')}</span></span><b style="white-space:nowrap;color:${x.amt < 0 ? 'var(--p)' : 'var(--grn)'}">${x.amt > 0 ? '+' : ''}${x.amt}</b></div>`).join('')}</div>`
+      : empty('No transactions yet', 'Top-ups, entry fees and prizes appear here.'));
+  },
+  settings() {
+    const u = S.user;
+    return head('Account Settings') + `<div class="wc">
+        <label for="sname">Display name</label><input class="ain" id="sname" maxlength="24" value="${esc(u.name)}">
+        <label for="sign">Free Fire MAX in-game name</label><input class="ain" id="sign" maxlength="24" value="${esc(u.ign)}">
+        <label for="suid">Free Fire MAX UID</label><input class="ain" id="suid" inputmode="numeric" maxlength="12" value="${esc(u.uid)}">
+        <button class="btn" data-act="saveProfile">Save</button></div>
+      <div class="wc"><div class="muted" style="margin-bottom:10px">Erases everything this demo saved in this browser.</div>
+        <button class="btn alt" data-act="reset">Reset demo data</button></div>`;
+  },
+  team() {
+    return head('My Esports Team') + `<div class="wc">
+      <label for="tname">Team name</label><input class="ain" id="tname" maxlength="30" value="${esc(S.team.name)}">
+      <label for="tmem">Members (one per line, up to 4)</label><textarea class="ain" id="tmem" maxlength="200">${esc(S.team.members)}</textarea>
+      <button class="btn" data-act="saveTeam">Save team</button></div>`;
+  },
+  private() {
+    return head('Join Private Tournament') + `<div class="wc"><label for="pcode">Tournament code</label><input class="ain" id="pcode" maxlength="12" autocapitalize="characters" placeholder="Enter code">
+      <button class="btn" data-act="findPrivate">Find tournament</button><div class="muted" style="margin-top:10px">Demo code to try: IGNIX1</div></div>`;
+  },
+  support() {
+    return head('Customer Support') + `<div class="wc">
+        <label for="tsub">Subject</label><input class="ain" id="tsub" maxlength="60">
+        <label for="tmsg">Message</label><textarea class="ain" id="tmsg" maxlength="500"></textarea>
+        <button class="btn" data-act="ticket">Submit ticket</button>
+        <div class="muted" style="margin-top:10px">Demo tickets stay in this browser and reach only the admin panel here.</div></div>
+      ${S.tickets.map(t => `<div class="wc"><b>${esc(t.sub)}</b><div class="muted">${t.reply ? 'Answered' : 'Open'}</div><div>${esc(t.msg)}</div>${t.reply ? `<div class="note">Reply: ${esc(t.reply)}</div>` : ''}</div>`).join('')}`;
+  },
+  admin() {
+    const field = (id, label, value = '', type = 'text') => `<label for="${id}">${label}</label><input class="ain" id="${id}" type="${type}" value="${value}">`;
+    const small = (act, label, id, cls = 'alt') => `<button class="btn sm ${cls === 'alt' ? 'alt' : ''}" data-act="${act}" data-id="${id}">${label}</button>`;
+    const matches = S.matches.slice().reverse().map(m => {
+      const j = S.joined[m.id];
+      let body = '';
+      if (m.status === 'upcoming') body = `<div class="row"><input class="ain" id="room-${m.id}" placeholder="Room ID" aria-label="Room ID" value="${esc(m.room)}"><input class="ain" id="pass-${m.id}" placeholder="Password" aria-label="Room password" value="${esc(m.pass)}"></div>
+        <div class="row">${small('room','Save room',m.id)}${small('live','Start match',m.id,'main')}${small('cancel','Cancel',m.id)}</div>`;
+      else if (m.status === 'live') body = `${j ? `<div class="row"><input class="ain" id="won-${m.id}" type="number" placeholder="Coins won" aria-label="Coins won by ${esc(j.ign)}"><input class="ain" id="kills-${m.id}" type="number" placeholder="Kills" aria-label="Kills"></div>` : ''}
+        <div class="row">${small('result','Publish result',m.id,'main')}${small('cancel','Cancel',m.id)}</div>`;
+      else if (!j) body = small('remove','Delete',m.id);
+      return `<div class="wc"><b>#IGX${m.id} · ${esc(m.title)}</b><div class="muted">${m.cat} · ${m.status}${m.code ? ' · code ' + esc(m.code) : ''}${j ? ' · your player: ' + esc(j.ign) : ''}</div><div style="margin-top:8px">${body}</div></div>`;
+    }).join('');
+    const pending = S.withdrawals.map((w, i) => w.status !== 'Pending' ? '' : `<div class="wc"><b>Withdrawal 🪙 ${w.amt}</b><div class="row" style="margin-top:8px">${small('approve','Mark paid (demo)',i,'main')}${small('reject','Reject',i)}</div></div>`).join('');
+    const tickets = S.tickets.map((t, i) => t.reply ? '' : `<div class="wc"><b>Ticket: ${esc(t.sub)}</b><div>${esc(t.msg)}</div><input class="ain" id="rep-${i}" placeholder="Your reply" aria-label="Reply">${small('reply','Send reply',i,'main')}</div>`).join('');
+    return head('Admin (demo)') + `<div class="wc"><div class="note">No password here. A real admin panel needs a server that checks who you are.</div>
+        <b>Create match</b>
+        ${field('a-title','Title')}
+        <label for="a-cat">Category</label><select class="ain" id="a-cat">${CATS.map(c => `<option>${c}</option>`).join('')}</select>
+        <div class="row"><div>${field('a-fee','Entry fee','10','number')}</div><div>${field('a-prize','Prize pool','100','number')}</div></div>
+        <div class="row"><div>${field('a-kill','Per kill','0','number')}</div><div>${field('a-slots','Slots','32','number')}</div></div>
+        ${field('a-time','Date and time','Today, 10:00 PM')}
+        ${field('a-code','Private code (leave blank for public)')}
+        <button class="btn" data-act="create">Create match</button></div>
+      ${pending}${tickets}${matches}`;
+  }
+};
+
+function render() {
+  const x = document.querySelector('#view .tabs')?.scrollLeft || 0;
+  $('view').innerHTML = V[route]();
+  const tabs = document.querySelector('#view .tabs'); if (tabs) tabs.scrollLeft = x;
+  document.querySelectorAll('.ni').forEach(b => b.classList.toggle('act', b.dataset.r === route));
+}
+function go(r) {
+  if (['home','matches','board','profile'].includes(r)) stack = [];
+  else if (r !== route) stack.push(route);
+  if (r !== route && standalone()) history.pushState({}, '');   // lets the phone's back button work
+  route = r; resetArmed = false; closeSheet(); render(); window.scrollTo(0, 0);
+}
+const commit = msg => { save(); render(); if (msg) toast(msg); };
+
+/* ---------- login ---------- */
+const boxes = () => [...document.querySelectorAll('.otps input')];
+function startOtp(phone) {
+  otpPhone = phone;
+  otpCode = String(Math.floor(100000 + Math.random() * 900000));
+  resendAt = Date.now() + 30000;
+  $('pd').textContent = '+91 ' + phone;
+  $('code').textContent = otpCode;
+  $('otperr').textContent = '';
+  boxes().forEach(b => b.value = '');
+  show('otp'); boxes()[0].focus();
+  clearInterval(timer);
+  const tick = () => {
+    const s = Math.ceil((resendAt - Date.now()) / 1000);
+    $('resend').innerHTML = s > 0 ? `Resend code in <b>0:${String(s).padStart(2,'0')}</b>` : '<button class="link" data-act="resend">Resend code</button>';
+    if (s <= 0) clearInterval(timer);
+  };
+  timer = setInterval(tick, 1000); tick();
+}
+function verify() {
+  if (boxes().map(b => b.value).join('') !== otpCode) { $('otperr').textContent = 'That code does not match. Check the code above.'; return; }
+  if (S.user.phone && S.user.phone !== otpPhone) {           // a different number gets a fresh account
+    const f = seed(); Object.assign(S, {user:f.user, wallet:f.wallet, txns:[], joined:{}, withdrawals:[], tickets:[], team:f.team});
+  }
+  S.user.phone = otpPhone; S.loggedIn = true; save();
+  clearInterval(timer); route = 'home'; stack = []; show('main'); render();
+}
+
+/* ---------- match actions ---------- */
+function details(id) {
+  const m = find(id); if (!m) return;
+  const j = S.joined[m.id];
+  sheet(`<h3>${esc(m.title)} · #IGX${m.id}</h3>
+    <p>${m.cat} · ${m.map}<br>📅 ${esc(m.time)}<br>Entry: ${m.fee ? '🪙 ' + m.fee : 'Free'} · Prize pool: 🪙 ${m.prize}${m.perKill ? ` · 🪙 ${m.perKill} per kill` : ''}<br>Spots: ${filled(m)} of ${m.slots} filled · Status: ${m.status}</p>
+    ${j ? `<div class="note">You joined as <b>${esc(j.ign)}</b> (UID ${esc(j.uid)}).<br>${m.status === 'done' ? `Result: ${j.kills} kills, 🪙 ${j.won} won.` : m.status === 'cancelled' ? 'Cancelled. Your entry fee was returned.' : m.room ? `Room ID: <b>${esc(m.room)}</b> · Password: <b>${esc(m.pass)}</b>` : 'The room ID and password appear here once the admin adds them.'}</div>` : ''}
+    <p class="muted">Rules: join with your own account, be in the room before the start time, and no hacks or teaming in solo matches.</p>
+    ${!j && m.status === 'upcoming' && left(m) ? `<button class="btn" data-act="join" data-id="${m.id}">Join match</button>` : ''}`);
+}
+function join(id) {
+  const m = find(id); if (!m) return;
+  if (S.joined[m.id] || m.status !== 'upcoming' || !left(m)) return details(id);
+  const short = m.fee - spendable();
+  sheet(`<h3>Join ${esc(m.title)}</h3><p>Entry: ${m.fee ? '🪙 ' + m.fee : 'Free'} · Your balance: 🪙 ${spendable()}</p>
+    ${short > 0
+      ? `<p>You need 🪙 ${short} more.</p><button class="btn" data-act="nav" data-r="wallet">Add demo coins</button>`
+      : `<label for="jign">Free Fire MAX in-game name</label><input class="ain" id="jign" maxlength="24" value="${esc(S.user.ign)}">
+         <label for="juid">Free Fire MAX UID</label><input class="ain" id="juid" inputmode="numeric" maxlength="12" value="${esc(S.user.uid)}">
+         <button class="btn" data-act="confirmJoin" data-id="${m.id}">${m.fee ? `Pay 🪙 ${m.fee} and join` : 'Join free'}</button>`}`);
+}
+function confirmJoin(id) {
+  const m = find(id);
+  if (!m || S.joined[m.id] || m.status !== 'upcoming' || !left(m)) return;
+  const ign = val('jign'), uid = val('juid');
+  if (ign.length < 2) return toast('Enter your in-game name');
+  if (!/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
+  if (spendable() < m.fee) return toast('Not enough coins');
+  const d = Math.min(S.wallet.deposit, m.fee), w = m.fee - d;
+  S.wallet.deposit -= d; S.wallet.winnings -= w;
+  S.joined[m.id] = {ign, uid, d, w, won:0, kills:0};
+  S.user.ign = ign; S.user.uid = uid;
+  if (m.fee) addTxn(`Entry: ${m.title} #IGX${m.id}`, -m.fee);
+  closeSheet(); commit('You are in. See My Matches.');
+}
+
+const POLICY = {
+  privacy: ['Privacy Policy', 'What you type in this demo (number, names, team, tickets) is saved only in this browser. It is not sent to any server. Use Account Settings → Reset demo data to erase it.'],
+  terms: ['Terms & Conditions', 'This is a demonstration. Matches, players and prizes are samples. Coins have no cash value and no prize is paid.'],
+  refund: ['Refund Policy', 'No real money is taken, so there is nothing to refund. Inside the demo, a cancelled match returns its entry coins to your wallet.'],
+  contact: ['Contact Us', 'Email: support@ignixesports.com']
+};
+
+/* ---------- actions ---------- */
+const A = {
+  download: () => download(),
+  open: () => { closeSheet(); if (S.loggedIn) { route = 'home'; stack = []; show('main'); render(); } else show('login'); },
+  land: () => show('land'),
+  top: () => window.scrollTo({top:0, behavior:'smooth'}),
+  menu: () => sheet(`<h3>Menu</h3><button class="mit" data-act="download"><span>Download App</span><span>›</span></button>${Object.entries(POLICY).map(([k, [t]]) => `<button class="mit" data-act="policy" data-v="${k}"><span>${esc(t)}</span><span>›</span></button>`).join('')}`),
+  policy: d => sheet(`<h3>${esc(POLICY[d.v][0])}</h3><p>${POLICY[d.v][1]}</p><p class="muted">Draft text. Have it reviewed before a real launch.</p>`),
+  close: closeSheet,
+  sendOtp: () => {
+    const p = val('ph');
+    if (!/^[6-9]\d{9}$/.test(p)) { $('pherr').textContent = 'Enter a valid 10-digit mobile number.'; return; }
+    $('pherr').textContent = ''; startOtp(p);
+  },
+  toLogin: () => { clearInterval(timer); show('login'); },
+  resend: () => startOtp(otpPhone),
+  verify,
+  logout: () => { S.loggedIn = false; save(); $('ph').value = ''; show(standalone() ? 'login' : 'land'); },
+  nav: d => go(d.r),
+  back: () => { route = stack.pop() || 'home'; render(); window.scrollTo(0, 0); },
+  cat: d => { cat = d.v; render(); },
+  toggleOpen: () => { openOnly = !openOnly; render(); },
+  mtab: d => { mtab = d.v; render(); },
+  period: d => { period = d.v; render(); },
+  details: d => details(d.id),
+  join: d => join(d.id),
+  confirmJoin: d => confirmJoin(d.id),
+  quick: d => { $('amt').value = d.v; $('addBtn').textContent = `Add 🪙 ${d.v} (demo)`; },
+  add: () => {
+    const n = whole(val('amt'));
+    if (!(n >= 5 && n <= 10000)) return toast('Enter a whole amount from 5 to 10000');
+    S.wallet.deposit += n; addTxn('Demo top-up', n); commit(`🪙 ${n} demo coins added. No money was charged.`);
+  },
+  withdraw: () => {
+    const n = whole(val('wamt'));
+    if (!(n >= 10)) return toast('Minimum withdrawal is 🪙 10');
+    if (n > S.wallet.winnings) return toast('That is more than your winnings');
+    S.wallet.winnings -= n; S.withdrawals.unshift({amt:n, status:'Pending', t:Date.now()}); addTxn('Withdrawal request (demo)', -n); commit('Request sent to the admin panel');
+  },
+  saveProfile: () => {
+    const name = val('sname'), uid = val('suid');
+    if (!name) return toast('Enter a display name');
+    if (uid && !/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
+    Object.assign(S.user, {name, ign: val('sign'), uid}); commit('Saved');
+  },
+  reset: (d, el) => {
+    if (!resetArmed) { resetArmed = true; el.textContent = 'Tap again to erase everything'; return; }
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    S = seed(); resetArmed = false; $('ph').value = ''; show(standalone() ? 'login' : 'land'); toast('Demo data erased');
+  },
+  saveTeam: () => {
+    const name = val('tname'), members = val('tmem');
+    if (!name) return toast('Enter a team name');
+    if (members.split('\n').filter(x => x.trim()).length > 4) return toast('A team can have up to 4 members');
+    S.team = {name, members}; commit('Team saved');
+  },
+  findPrivate: () => {
+    const c = val('pcode').toUpperCase();
+    const m = c && S.matches.find(x => x.code === c && x.status !== 'done' && x.status !== 'cancelled');
+    if (!m) return toast('No open tournament has that code');
+    join(m.id);
+  },
+  ticket: () => {
+    const sub = val('tsub'), msg = val('tmsg');
+    if (!sub || !msg) return toast('Add a subject and a message');
+    S.tickets.unshift({sub, msg, reply:''}); commit('Ticket submitted');
+  },
+  create: () => {
+    const title = val('a-title').toUpperCase(), time = val('a-time'), code = val('a-code').toUpperCase();
+    const fee = whole(val('a-fee')), prize = whole(val('a-prize')), kill = whole(val('a-kill')), slots = whole(val('a-slots'));
+    if (!title || !time) return toast('Add a title and time');
+    if ([fee, prize, kill].some(Number.isNaN) || !(slots >= 2 && slots <= 100)) return toast('Use whole numbers; slots from 2 to 100');
+    if (code && S.matches.some(m => m.code === code)) return toast('That code is already in use');
+    S.matches.push(M(S.nextId++, val('a-cat'), title.slice(0, 30), fee, prize, kill, slots, 0, time.slice(0, 30), code));
+    commit('Match created');
+  },
+  room: d => { const m = find(d.id); m.room = val('room-' + m.id); m.pass = val('pass-' + m.id); commit('Room details saved'); },
+  live: d => { const m = find(d.id); m.room = val('room-' + m.id); m.pass = val('pass-' + m.id); m.status = 'live'; commit('Match is live'); },
+  result: d => {
+    const m = find(d.id), j = S.joined[m.id];
+    if (m.status !== 'live') return;
+    if (j) {
+      const won = whole(val('won-' + m.id) || '0'), kills = whole(val('kills-' + m.id) || '0');
+      if (!(won <= m.prize) || Number.isNaN(kills)) return toast(`Coins won must be 0 to ${m.prize}`);
+      j.won = won; j.kills = kills;
+      if (won) { S.wallet.winnings += won; addTxn(`Prize: ${m.title} #IGX${m.id}`, won, 'prize'); }
+    }
+    m.status = 'done'; commit('Result published');
+  },
+  cancel: d => {
+    const m = find(d.id), j = S.joined[m.id];
+    if (m.status === 'done' || m.status === 'cancelled') return;
+    m.status = 'cancelled';
+    if (j && j.d + j.w) { S.wallet.deposit += j.d; S.wallet.winnings += j.w; addTxn(`Refund: ${m.title} #IGX${m.id}`, j.d + j.w); }
+    commit('Match cancelled and entry returned');
+  },
+  remove: d => { if (!S.joined[d.id]) { S.matches = S.matches.filter(m => m.id !== Number(d.id)); commit('Match deleted'); } },
+  approve: d => { const w = S.withdrawals[d.id]; if (w?.status !== 'Pending') return; w.status = 'Paid (demo)'; commit('Marked paid'); },
+  reject: d => { const w = S.withdrawals[d.id]; if (w?.status !== 'Pending') return; w.status = 'Rejected'; S.wallet.winnings += w.amt; addTxn('Withdrawal rejected', w.amt); commit('Rejected and returned'); },
+  reply: d => { const r = val('rep-' + d.id); if (!r) return toast('Write a reply first'); S.tickets[d.id].reply = r; commit('Reply sent'); }
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el) return A[el.dataset.act]?.(el.dataset, el);
+  if (e.target.id === 'sheet') closeSheet();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'amt') $('addBtn').textContent = `Add 🪙 ${t.value || 0} (demo)`;
+  if (t.id === 'ph') t.value = t.value.replace(/\D/g, '');
+  if (t.closest('.otps')) {
+    const all = boxes(), digits = t.value.replace(/\D/g, '');
+    let i = all.indexOf(t);
+    t.value = '';
+    for (const c of digits) { if (i < 6) all[i++].value = c; }
+    if (digits) all[Math.min(i, 5)].focus();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if (e.key === 'Enter' && e.target.id === 'ph') A.sendOtp();
+  if (e.key === 'Enter' && e.target.closest('.otps')) verify();
+  if (e.key === 'Backspace' && e.target.closest('.otps') && !e.target.value) {
+    const all = boxes(), i = all.indexOf(e.target);
+    if (i > 0) { all[i - 1].value = ''; all[i - 1].focus(); e.preventDefault(); }
+  }
+});
+
+/* ---------- install ---------- */
+const framed = window.self !== window.top;
+const standalone = () => ['standalone','fullscreen'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+window.addEventListener('appinstalled', () => { installEvent = null; closeSheet(); toast('Installed. Open Ignix Esports from your home screen.'); });
+
+async function download() {
+  closeSheet();
+  if (framed) return sheet('<h3>This is a preview</h3><p>Installing works only after the site is on your own web address.</p><button class="btn" data-act="open">Preview the app here</button>');
+  if (installEvent) {
+    const e = installEvent; installEvent = null;
+    await e.prompt();
+    const {outcome} = await e.userChoice;
+    if (outcome === 'accepted') toast('Downloading. It will appear on your home screen.');
+    return;
+  }
+  const steps = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    ? '1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Tap <b>Add to Home Screen</b>.'
+    : '1. Open this page in Chrome.<br>2. Tap the ⋮ menu.<br>3. Tap <b>Install app</b> or <b>Add to Home screen</b>.';
+  sheet(`<h3>Download Ignix Esports</h3><p>${steps}</p><p class="muted">Already installed? Open Ignix Esports from your home screen.</p>`);
+}
+if ('serviceWorker' in navigator && !framed && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+window.addEventListener('popstate', () => {
+  if (!standalone() || screen !== 'main') return;
+  if (!$('sheet').classList.contains('hide')) closeSheet();
+  else if (route !== 'home') A.back();
+});
+
+/* ---------- start ---------- */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({screen, route, stack, cat, openOnly, mtab, period}));
+function boot(d) {
+  if (standalone()) {                     // opened from the home screen: go straight into the app
+    $('loginBack').classList.add('hide');
+    if (S.loggedIn) A.open(); else show('login');
+  } else if (framed && d && d.screen === 'main' && S.loggedIn) {
+    ({route = 'home', stack = [], cat = 'SOLO BR', openOnly = false, mtab = 'upcoming', period = 'week'} = d);
+    show('main'); render();
+  } else show('land');
+}
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+})();
 </script>
 </body>
 </html>
