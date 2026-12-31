@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ignix Esports</title>
-<meta name="claude:search" content="A demo of a mobile Free Fire MAX tournament app. Players sign in with an on-screen demo code, join sample matches with demo coins, and use a wallet, leaderboard and profile. It includes a demo admin panel in a red and white phone layout.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070a09">
 <link rel="icon" href="icon-192.png">
@@ -50,6 +49,8 @@ input,textarea,select{color:#111827;background:#fff}
 .ab .logo{border-radius:12px;width:42px;height:42px}
 .at{font-size:24px;margin-bottom:8px}
 .as{color:var(--g);font-size:14px;margin-bottom:22px;line-height:1.5}
+.res{margin-bottom:-4px}
+.btn:disabled{opacity:.6}
 .pbox{display:flex;align-items:center;border:1.5px solid #111827;border-radius:10px;padding:12px 14px;margin:8px 0 12px}
 .pbox span{font-weight:600;padding-right:12px;border-right:1px solid #e5e7eb;margin-right:12px}
 .pbox input{border:none;outline:none;font-size:16px;width:100%}
@@ -158,74 +159,64 @@ textarea.ain{resize:vertical;min-height:90px}
 <body>
 <div class="app">
 
-  <div id="land">
-    <header class="lh">
-      <div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
-      <button style="font-size:24px" data-act="menu" aria-label="Menu">☰</button>
-    </header>
-    <section class="hero">
-      <div class="badge">✨ India's Best Esports Platform</div>
-      <h1>BUILT FOR THE<br>GAMING<br>ECOSYSTEM</h1>
-      <p>Join Ignix Esports for the ultimate mobile battle royale experience, designed for skillful players seeking competitive gaming and thrilling tournaments.</p>
-      <button class="dl" data-act="download">⬇️ Download App</button>
-      <small>Installs on your home screen and opens like an app.<br>Demo build: no real money is taken or paid.</small>
-    </section>
-    <section class="feats">
-      <div class="fc"><span>Experience</span><strong>Fast</strong></div>
-      <div class="fc"><span>Support</span><strong>Responsive</strong></div>
-      <div class="fc"><span>Focus</span><strong>Players first</strong></div>
-    </section>
-    <footer class="lf">
-      <div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
-      <p style="line-height:1.6;margin-top:12px;font-size:13.5px">Ignix Esports is India's premier mobile battle royale platform, offering competitive gaming, thrilling tournaments, and a vibrant community for skillful players. Join us for the ultimate esports experience!</p>
-      <div class="fcols">
-        <div><h4>LINKS</h4><ul>
-          <li><button data-act="top">Home</button></li>
-          <li><button data-act="policy" data-v="privacy">Privacy Policy</button></li>
-          <li><button data-act="policy" data-v="terms">Terms &amp; Conditions</button></li>
-          <li><button data-act="policy" data-v="refund">Refund Policy</button></li>
-          <li><button data-act="policy" data-v="contact">Contact Us</button></li>
-        </ul></div>
-        <div><h4>CONTACT</h4><ul><li>support@ignixesports.com</li></ul></div>
-      </div>
-    </footer>
-  </div>
+<div id="land">
+<header class="lh">
+<div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<button style="font-size:24px" data-act="menu" aria-label="Menu">☰</button>
+</header>
+<section class="hero">
+<div class="badge">✨ India's Best Esports Platform</div>
+<h1>BUILT FOR THE<br>GAMING<br>ECOSYSTEM</h1>
+<p>Join Ignix Esports for the ultimate mobile battle royale experience, designed for skillful players seeking competitive gaming and thrilling tournaments.</p>
+<button class="dl" data-act="download">⬇️ Download App</button>
+<small>Installs on your home screen and opens like an app.<br>Free to enter. No deposits and no entry fees.</small>
+</section>
+<section class="feats">
+<div class="fc"><span>Experience</span><strong>Fast</strong></div>
+<div class="fc"><span>Support</span><strong>Responsive</strong></div>
+<div class="fc"><span>Focus</span><strong>Players first</strong></div>
+</section>
+<footer class="lf">
+<div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<p style="line-height:1.6;margin-top:12px;font-size:13.5px">Ignix Esports is India's premier mobile battle royale platform, offering competitive gaming, thrilling tournaments, and a vibrant community for skillful players. Join us for the ultimate esports experience!</p>
+<div class="fcols">
+<div><h4>LINKS</h4><ul>
+<li><button data-act="top">Home</button></li>
+<li><button data-act="policy" data-v="privacy">Privacy Policy</button></li>
+<li><button data-act="policy" data-v="terms">Terms &amp; Conditions</button></li>
+<li><button data-act="policy" data-v="refund">Refund Policy</button></li>
+<li><button data-act="policy" data-v="contact">Contact Us</button></li>
+</ul></div>
+<div><h4>CONTACT</h4><ul><li>support@ignixesports.com</li></ul></div>
+</div>
+</footer>
+</div>
 
-  <div id="login" class="auth hide">
-    <button class="back" id="loginBack" data-act="land" aria-label="Back">←</button>
-    <div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
-    <h2 class="at">Log in or sign up</h2>
-    <p class="as">Enter your mobile number to get a one-time code.</p>
-    <label for="ph">Mobile number</label>
-    <div class="pbox"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="10"></div>
-    <div class="err" id="pherr" role="alert"></div>
-    <button class="btn" data-act="sendOtp">Continue</button>
-  </div>
+<div id="login" class="auth hide">
+<button class="back" id="loginBack" data-act="land" aria-label="Back">←</button>
+<div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<h2 class="at" id="authTitle">Log in</h2>
+<p class="as" id="authSub"></p>
+<form id="authForm" novalidate>
+<div id="nameRow" class="hide"><label for="rname">Your name</label><input class="ain" id="rname" maxlength="24" autocomplete="nickname"></div>
+<label for="em">Email</label><input class="ain" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none">
+<label for="pw">Password</label><input class="ain" id="pw" type="password" autocomplete="current-password">
+<div class="err" id="autherr" role="alert"></div>
+<button class="btn" id="authBtn" type="submit">Log in</button>
+</form>
+<p class="as" style="text-align:center;margin-top:18px"><span id="swapText">New here?</span> <button class="link" data-act="swapAuth" id="swapBtn">Create account</button></p>
+<p class="muted" style="text-align:center">By using the app you agree to the <button class="link" data-act="policy" data-v="terms">Terms</button> and <button class="link" data-act="policy" data-v="privacy">Privacy Policy</button></p>
+</div>
 
-  <div id="otp" class="auth hide">
-    <button class="back" data-act="toLogin" aria-label="Back">←</button>
-    <div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
-    <h2 class="at">Enter the code</h2>
-    <p class="as">Number: <b id="pd"></b> <button class="link" data-act="toLogin">Change</button></p>
-    <div class="note">Demo mode: no SMS is sent. Your code is <b id="code"></b></div>
-    <div class="otps">
-      <input inputmode="numeric" aria-label="Digit 1"><input inputmode="numeric" aria-label="Digit 2"><input inputmode="numeric" aria-label="Digit 3"><input inputmode="numeric" aria-label="Digit 4"><input inputmode="numeric" aria-label="Digit 5"><input inputmode="numeric" aria-label="Digit 6">
-    </div>
-    <div class="err" id="otperr" role="alert"></div>
-    <p class="as" id="resend"></p>
-    <button class="btn" data-act="verify">Verify &amp; continue</button>
-  </div>
-
-  <div id="main" class="hide">
-    <div class="demo">DEMO · sample matches and players · no real money</div>
-    <div id="view"></div>
-    <nav class="nav">
-      <button class="ni" data-act="nav" data-r="home"><span>🏠</span>Home</button>
-      <button class="ni" data-act="nav" data-r="matches"><span>🏆</span>My Matches</button>
-      <button class="ni" data-act="nav" data-r="board"><span>📊</span>Leaderboard</button>
-      <button class="ni" data-act="nav" data-r="profile"><span>👤</span>Profile</button>
-    </nav>
-  </div>
+<div id="main" class="hide">
+<div id="view"></div>
+<nav class="nav">
+<button class="ni" data-act="nav" data-r="home"><span>🏠</span>Home</button>
+<button class="ni" data-act="nav" data-r="matches"><span>🏆</span>My Matches</button>
+<button class="ni" data-act="nav" data-r="board"><span>📊</span>Leaderboard</button>
+<button class="ni" data-act="nav" data-r="profile"><span>👤</span>Profile</button>
+</nav>
+</div>
 </div>
 
 <div id="sheet" class="hide"><div class="sbox" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Close">✕</button><div id="sbody"></div></div></div>
@@ -233,484 +224,518 @@ textarea.ain{resize:vertical;min-height:90px}
 
 <script>
 (() => {
-const KEY = 'ignix_demo_v1';
+/* The key below is Supabase's publishable key. It is meant to be public;
+what each signed-in person may read or change is enforced by the database rules. */
+const SB_URL = 'https://kmniisryvuzesorrecrd.supabase.co';
+const SB_KEY = 'sb_publishable_cI7zt9yFSOhO_yepITuHzA_dDDyMvG0';
+const SKEY = 'ignix_session_v1';
 const CATS = ['SOLO BR','SOLO PER KILL','DUO PER KILL','LONE WOLF'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const val = id => ($(id)?.value ?? '').trim();
 const whole = s => /^\d+$/.test(s) ? Number(s) : NaN;
+try { localStorage.removeItem('ignix_demo_v1'); } catch (e) {}
 
-/* ---------- data ---------- */
-const M = (id,cat,title,fee,prize,perKill,slots,filled,time,code='') =>
-  ({id,cat,title,fee,prize,perKill,slots,filled,time,code,map:'BERMUDA',status:'upcoming',room:'',pass:''});
-const seed = () => ({
-  loggedIn:false,
-  user:{phone:'',name:'Player',ign:'',uid:''},
-  wallet:{deposit:0,winnings:0,bonus:0},
-  txns:[], joined:{}, withdrawals:[], tickets:[],
-  team:{name:'',members:''},
-  nextId:1010,
-  matches:[
-    M(1001,'SOLO BR','SOLO HUNTER',11,230,0,32,32,'Today, 06:30 PM'),
-    M(1002,'SOLO BR','NEW THUNDER',10,145,0,32,32,'Today, 07:00 PM'),
-    M(1003,'SOLO BR','SOLO SUPREME',11,310,0,32,7,'Today, 07:30 PM'),
-    M(1004,'SOLO BR','NEW THUNDER',10,145,0,32,14,'Today, 08:00 PM'),
-    M(1005,'SOLO PER KILL','SOLO SLAYER',10,200,5,48,20,'Today, 08:30 PM'),
-    M(1006,'SOLO PER KILL','KILL RUSH',15,350,8,48,5,'Tomorrow, 06:00 PM'),
-    M(1007,'DUO PER KILL','DUO STRIKERS',20,400,6,48,30,'Today, 09:00 PM'),
-    M(1008,'LONE WOLF','LONE WOLF 1V1',10,18,0,2,1,'Today, 09:30 PM'),
-    M(1009,'SOLO BR','FRIENDS CUP',0,50,0,16,4,'Tomorrow, 08:00 PM','IGNIX1')
-  ]
+/* ---------- server ---------- */
+const readSession = () => { try { return JSON.parse(localStorage.getItem(SKEY)); } catch (e) { return null; } };
+let session = readSession();
+function setSession(s) {
+session = s;
+try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {}
+}
+const keep = d => setSession({access: d.access_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000, uid: d.user.id, email: d.user.email});
+
+async function http(path, {method = 'GET', body, token, headers = {}} = {}) {
+let res;
+try {
+res = await fetch(SB_URL + path, {
+method,
+headers: {apikey: SB_KEY, ...(token ? {Authorization: 'Bearer ' + token} : {}), ...(body ? {'Content-Type': 'application/json'} : {}), ...headers},
+body: body ? JSON.stringify(body) : undefined
 });
-let S = seed();
-try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(seed(), JSON.parse(r)); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+} catch (e) { throw new Error('Cannot reach the server. Check your internet and try again.'); }
+let data = null;
+try { const t = await res.text(); data = t ? JSON.parse(t) : null; } catch (e) {}
+if (!res.ok) throw Object.assign(new Error(data?.msg || data?.message || data?.error_description || 'Something went wrong. Try again.'), {status: res.status, code: data?.error_code || data?.code});
+return data;
+}
 
-const BOARD = {
-  week: [['RAWAT JI',3600],['Amardeep',2500],['Atikur',2400],['Krishna',2100],['Dynamoop',2000]],
-  month:[['Amardeep',11800],['RAWAT JI',11200],['Krishna',9400],['Atikur',8900],['Dynamoop',7600]],
-  all:  [['RAWAT JI',52000],['Krishna',41500],['Amardeep',39800],['Dynamoop',33000],['Atikur',28700]]
-};
+let refreshing = null;
+function token(force) {
+session = readSession() || session;               // another open window may have refreshed it
+if (!session) return Promise.reject(Object.assign(new Error('Please log in again.'), {status: 401}));
+if (!force && session.exp - Date.now() > 60000) return Promise.resolve(session.access);
+refreshing ||= http('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: {refresh_token: session.refresh}})
+.then(d => { keep(d); return session.access; })
+.catch(e => { if ([400, 401, 403].includes(e.status)) { signedOut(); e.message = 'Please log in again.'; } throw e; })
+.finally(() => { refreshing = null; });
+return refreshing;
+}
+async function db(path, opts = {}) {
+try { return await http('/rest/v1/' + path, {...opts, token: await token()}); }
+catch (e) {
+if (e.status !== 401 || !session) throw e;
+return http('/rest/v1/' + path, {...opts, token: await token(true)});
+}
+}
+const rpc = (fn, body) => db('rpc/' + fn, {method: 'POST', body});
+/* update/delete that fails loudly if the database rules let nothing through */
+async function change(method, path, body) {
+const rows = await db(path, {method, body, headers: {Prefer: 'return=representation'}});
+if (!rows?.length) throw new Error('That was not allowed, or it has already changed. Refresh and try again.');
+return rows;
+}
 
 /* ---------- ui state ---------- */
+const blank = () => ({me: null, admin: false, matches: [], mine: {}, players: {}, secrets: {}, tickets: [], board: {}, loaded: false});
+let D = blank();
 let screen = 'land', route = 'home', stack = [];
 let cat = 'SOLO BR', openOnly = false, mtab = 'upcoming', period = 'week';
-let otpCode = '', otpPhone = '', resendAt = 0, timer = null, toastTimer = null, resetArmed = false;
+let authMode = 'login', toastTimer = null, privateMatch = null, privateCode = '';
 
 function show(id) {
-  screen = id;
-  ['land','login','otp','main'].forEach(x => $(x).classList.toggle('hide', x !== id));
-  window.scrollTo(0, 0);
+screen = id;
+['land','login','main'].forEach(x => $(x).classList.toggle('hide', x !== id));
+window.scrollTo(0, 0);
 }
 function toast(msg) {
-  const t = $('toast'); t.textContent = msg; t.classList.remove('hide');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hide'), 2800);
+const t = $('toast'); t.textContent = msg; t.classList.remove('hide');
+clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hide'), 3500);
 }
 function sheet(html) { $('sbody').innerHTML = html; $('sheet').classList.remove('hide'); }
 const closeSheet = () => $('sheet').classList.add('hide');
 
+/* ---------- data ---------- */
+async function load() {
+await token();
+const uid = session.uid;
+const [me, adm, matches, mine, secrets, tickets] = await Promise.all([
+db(`profiles?id=eq.${uid}&select=*`),
+db(`admins?user_id=eq.${uid}&select=user_id`),
+db('matches?select=*&order=starts_at.desc&limit=200'),
+db(`entries?user_id=eq.${uid}&select=*&limit=1000`),
+db('match_secrets?select=match_id,code,room_id,room_pass&order=match_id.desc&limit=300'),
+db('tickets?select=*,profiles(name,ign)&order=created_at.desc&limit=100')
+]);
+const admin = adm.length > 0, players = {};
+if (admin) {
+const open = matches.filter(m => m.status === 'upcoming' || m.status === 'live').map(m => m.id);
+if (open.length) (await db(`entries?match_id=in.(${open.join(',')})&select=*&order=created_at.asc&limit=1000`))
+.forEach(e => (players[e.match_id] ||= []).push(e));
+}
+if (!session || session.uid !== uid) return;      // logged out while loading
+D = {
+me: me[0] || {id: uid, name: 'Player', ign: '', game_uid: '', team_name: '', team_members: ''},
+admin, players, tickets, board: D.board, loaded: true,
+matches: matches.slice().reverse(),
+mine: Object.fromEntries(mine.map(e => [e.match_id, e])),
+secrets: Object.fromEntries(secrets.map(s => [s.match_id, s]))
+};
+}
+const loadBoard = async p => { D.board[p] = await rpc('leaderboard', {p_days: {week: 7, month: 30, all: null}[p]}); };
+
+/* reload from the server, then redraw; forms are left alone unless an action asks for it */
+const LIVE = ['home', 'matches', 'board', 'profile'];
+async function refresh(force) {
+try {
+await load();
+if (route === 'board') await loadBoard(period);
+} catch (e) { if (session) toast(e.message); }
+if (screen === 'main' && D.loaded && (force || LIVE.includes(route))) render();
+}
+
 /* ---------- helpers ---------- */
-const spendable = () => S.wallet.deposit + S.wallet.winnings;
-const total = () => spendable() + S.wallet.bonus;
-const find = id => S.matches.find(m => m.id === Number(id));
-const filled = m => m.filled + (S.joined[m.id] ? 1 : 0);
-const left = m => Math.max(0, m.slots - filled(m));
-const addTxn = (label, amt, kind = '') => S.txns.unshift({label, amt, kind, t: Date.now()});
-const av = (name, size = 40) => `<span class="av" style="width:${size}px;height:${size}px">${esc((Array.from(name.trim())[0] || 'P').toUpperCase())}</span>`;
-const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+const find = id => D.matches.find(m => m.id === Number(id)) || (privateMatch?.id === Number(id) ? privateMatch : undefined);
+const left = m => Math.max(0, m.slots - m.filled);
+const av = (name, size = 40) => `<span class="av" style="width:${size}px;height:${size}px">${esc((Array.from(String(name).trim())[0] || 'P').toUpperCase())}</span>`;
+function when(iso) {
+const d = new Date(iso), day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+const diff = Math.round((day(d) - day(new Date())) / 864e5);
+const date = diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+return `${date}, ${d.toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit'})}`;
+}
+const prizeText = m => [m.prize ? `₹${m.prize} pool` : '', m.per_kill ? `₹${m.per_kill}/kill` : ''].filter(Boolean).join(' · ') || 'Practice match';
 const empty = (h, p) => `<div class="empty"><h4>${h}</h4><p>${p}</p></div>`;
 const head = title => `<div class="subh"><button class="back" data-act="back" aria-label="Back">←</button>${title}</div>`;
 const menuItem = (label, r) => `<button class="mit" data-act="nav" data-r="${r}"><span>${label}</span><span>›</span></button>`;
 const topbar = toggle => `<div class="top">
-  <button class="ui" data-act="nav" data-r="profile">${av(S.user.name)}<span><small>Welcome back</small><strong>${esc(S.user.name)}</strong></span></button>
-  <div class="tc">${toggle ? `<button class="esp" data-act="toggleOpen" aria-pressed="${openOnly}">Open only<span class="sw ${openOnly ? 'on' : ''}"></span></button>` : ''}
-  <button class="wb" data-act="nav" data-r="wallet" aria-label="Wallet">💳</button></div></div>`;
+<button class="ui" data-act="nav" data-r="profile">${av(D.me.name)}<span><small>Welcome back</small><strong>${esc(D.me.name)}</strong></span></button>
+<div class="tc">${toggle ? `<button class="esp" data-act="toggleOpen" aria-pressed="${openOnly}">Open only<span class="sw ${openOnly ? 'on' : ''}"></span></button>` : ''}
+<button class="wb" data-act="reload" aria-label="Refresh">🔄</button></div></div>`;
 
 function card(m) {
-  const j = S.joined[m.id], l = left(m);
-  let label, cls = 'jb';
-  if (m.status === 'cancelled') { label = j ? 'REFUNDED' : 'CANCELLED'; cls = 'jb off'; }
-  else if (m.status === 'done') { label = j ? `WON 🪙 ${j.won}` : 'ENDED'; cls = j ? 'jb done' : 'jb off'; }
-  else if (j) { label = '✓ JOINED'; cls = 'jb done'; }
-  else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
-  else if (!l) { label = 'FULL'; cls = 'jb off'; }
-  else label = m.fee ? `🪙 ${m.fee} JOIN` : 'FREE JOIN';
-  const mode = m.cat.startsWith('DUO') ? 'DUO' : m.cat === 'LONE WOLF' ? '1V1' : 'SOLO';
-  return `<div class="mc">
-    <div class="mt"><span>${mode}</span><span>${m.map}</span><span>${m.slots} SLOTS</span></div>
-    <button class="mb" data-act="details" data-id="${m.id}">
-      <span class="mi">
-        <span class="mtitle">FREE FIRE MAX - ${esc(m.title)}</span>
-        <span class="pr">PRIZE POOL <span class="coin">c</span><span class="pa">${m.prize}</span>${m.perKill ? `<span>· ${m.perKill}/kill</span>` : ''}</span>
-        <span class="pb"><span class="pf" style="width:${Math.min(100, Math.round(filled(m) / m.slots * 100))}%"></span></span>
-        <span class="mf"><span>📋 #IGX${m.id}</span><span class="red">${l ? `${l} ${l === 1 ? 'spot' : 'spots'} left` : 'Full'}</span></span>
-      </span>
-      <span class="mw"><span class="mthumb">${m.cat === 'LONE WOLF' ? '🐺' : '🎮'}</span><span class="mtime">📅 ${esc(m.time)}</span></span>
-    </button>
-    <button class="${cls}" data-act="join" data-id="${m.id}">${label}</button>
-  </div>`;
+const j = D.mine[m.id], l = left(m);
+let label, cls = 'jb';
+if (m.status === 'cancelled') { label = 'CANCELLED'; cls = 'jb off'; }
+else if (m.status === 'done') { label = j ? (j.prize ? `WON ₹${j.prize}` : 'PLAYED') : 'ENDED'; cls = j ? 'jb done' : 'jb off'; }
+else if (j) { label = '✓ JOINED'; cls = 'jb done'; }
+else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
+else if (!l) { label = 'FULL'; cls = 'jb off'; }
+else label = 'FREE JOIN';
+const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : 'SOLO';
+return `<div class="mc">
+<div class="mt"><span>${mode}</span><span>${esc(m.map)}</span><span>${m.slots} SLOTS</span></div>
+<button class="mb" data-act="details" data-id="${m.id}">
+<span class="mi">
+<span class="mtitle">FREE FIRE MAX - ${esc(m.title)}</span>
+<span class="pr"><span class="pa">${prizeText(m)}</span></span>
+<span class="pb"><span class="pf" style="width:${Math.min(100, Math.round(m.filled / m.slots * 100))}%"></span></span>
+<span class="mf"><span>📋 #IGX${m.id}</span><span class="red">${l ? `${l} ${l === 1 ? 'spot' : 'spots'} left` : 'Full'}</span></span>
+</span>
+<span class="mw"><span class="mthumb">${m.category === 'LONE WOLF' ? '🐺' : '🎮'}</span><span class="mtime">📅 ${when(m.starts_at)}</span></span>
+</button>
+<button class="${cls}" data-act="join" data-id="${m.id}">${label}</button>
+</div>`;
 }
 
 /* ---------- views ---------- */
 const V = {
-  home() {
-    const list = S.matches.filter(m => m.cat === cat && !m.code && (m.status === 'upcoming' || m.status === 'live') && (!openOnly || (m.status === 'upcoming' && left(m) > 0)));
-    return topbar(true) + `<div class="tabs">${CATS.map(c => `<button class="tab ${c === cat ? 'act' : ''}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div>
-      <div class="list">${list.map(card).join('') || empty('No matches here', 'Try another category or turn off “Open only”.')}</div>`;
-  },
-  matches() {
-    const states = {upcoming:['upcoming'], live:['live'], played:['done','cancelled']}[mtab];
-    const list = S.matches.filter(m => S.joined[m.id] && states.includes(m.status));
-    return topbar(false) + `<div class="tabs">${[['upcoming','Upcoming'],['live','Live'],['played','Played']].map(([k,n]) => `<button class="tab ${k === mtab ? 'act' : ''}" data-act="mtab" data-v="${k}">${n}</button>`).join('')}</div>
-      ${list.length ? `<div class="list">${list.map(card).join('')}</div>` : empty('No matches here yet', 'Join a tournament from Home and it will show up here.')}`;
-  },
-  board() {
-    const since = period === 'week' ? Date.now() - 7 * 864e5 : period === 'month' ? Date.now() - 30 * 864e5 : 0;
-    const mine = S.txns.filter(x => x.kind === 'prize' && x.t >= since).reduce((a, x) => a + x.amt, 0);
-    const rows = BOARD[period].map(([n, s]) => ({n, s}));
-    if (mine > 0) rows.push({n: S.user.name, s: mine, you: true});
-    rows.sort((a, b) => b.s - a.s);
-    const rank = rows.findIndex(r => r.you) + 1;
-    const pod = i => `<div class="pu">${i === 0 ? '<span>👑</span>' : `<span>#${i + 1}</span>`}${av(rows[i].n, i === 0 ? 72 : 58)}<strong>${esc(rows[i].n)}</strong><span style="color:var(--grn)">🪙 ${fmt(rows[i].s)}</span></div>`;
-    const end = new Date(); end.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7)); end.setHours(0,0,0,0);
-    const hrs = Math.floor((end - Date.now()) / 36e5);
-    return topbar(false) + `<div class="lh2">${[['week','Weekly'],['month','Monthly'],['all','All time']].map(([k,n]) => `<button class="tab ${k === period ? 'act' : ''}" data-act="period" data-v="${k}">${n}</button>`).join('')}</div>
-      <div class="pod">
-        ${period === 'week' ? `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:15px">🎁 This week's prizes</b><span class="muted">⏱ Ends in ${Math.floor(hrs / 24)}d ${hrs % 24}h</span></div>
-        <div class="prizes"><div>1st place<strong>🪙 50</strong></div><div>2nd place<strong>🪙 25</strong></div><div>3rd place<strong>🪙 10</strong></div></div>` : `<b>${period === 'month' ? 'Monthly' : 'All-time'} leaders</b>`}
-        <div class="pr2">${pod(1)}${pod(0)}${pod(2)}</div>
-        <div class="muted" style="margin-top:18px;font-weight:700">RANKINGS (sample players)</div>
-        ${rows.slice(3).map((r, i) => `<div class="rk"><b>${i + 4}</b>${av(r.n, 34)}<div>${esc(r.n)}${r.you ? ' (You)' : ''}<small>🪙 ${fmt(r.s)} earned</small></div></div>`).join('')}
-      </div>
-      <div class="wc rk" style="border:1px solid #e5e7eb;padding:12px"><b class="red">${rank ? '#' + rank : '—'}</b>${av(S.user.name, 32)}<div>${esc(S.user.name)} (You)<small>🪙 ${mine} earned</small></div><span class="muted">${rank && rank <= 3 ? 'In the top 3' : 'Reach top 3'}</span></div>`;
-  },
-  profile() {
-    const u = S.user, p = u.phone;
-    return head('Profile') + `<div class="prof">${av(u.name, 78)}<div class="pn">${esc(u.name)}</div><div class="pt">${u.ign ? esc(u.ign) : 'No in-game name yet'}</div><div class="pp">📞 +91 ${esc(p.slice(0,5))} ${esc(p.slice(5))}</div></div>
-      <div class="bg">
-        <button class="bb" data-act="nav" data-r="wallet"><small>Total balance</small><span class="v">🪙 ${total()}</span></button>
-        <button class="bb" data-act="nav" data-r="wallet"><small>Winnings</small><span class="v"><span class="coin">c</span>${S.wallet.winnings}</span></button>
-      </div>
-      <div class="ml">${menuItem('👤 Account Settings','settings')}${menuItem('👥 My Esports Team','team')}${menuItem('🏆 Join Private Tournament','private')}${menuItem('👛 Withdrawals','withdraw')}${menuItem('💳 Transactions','txns')}${menuItem('❓ Customer Support','support')}</div>
-      <div class="ml">${menuItem('🛠 Admin panel (demo)','admin')}<button class="mit" data-act="logout"><span>🚪 Log out</span><span>›</span></button></div>
-      <p class="muted" style="text-align:center">Version 1.2.0 · Demo</p>`;
-  },
-  wallet() {
-    const w = S.wallet;
-    return head('Wallet') + `<div class="wc"><div class="muted">TOTAL BALANCE</div><div class="big">🪙 ${total()}</div>
-        <div class="ws"><div>Deposit<strong>🪙 ${w.deposit}</strong></div><div>Winnings<strong style="color:var(--grn)">🪙 ${w.winnings}</strong></div><div>Bonus<strong>🪙 ${w.bonus}</strong></div></div></div>
-      <div class="wc"><b>Add money</b><div class="note">Demo mode: no payment is taken. These coins have no cash value.</div>
-        <label for="amt">Amount</label><input class="ain" id="amt" type="number" inputmode="numeric" min="5" max="10000" value="10">
-        <div class="qg">${[50,100,200,500].map(v => `<button class="qb" data-act="quick" data-v="${v}">🪙 ${v}</button>`).join('')}</div>
-        <button class="btn" id="addBtn" data-act="add">Add 🪙 10 (demo)</button>
-        <div class="muted" style="text-align:center;margin-top:8px">Minimum 🪙 5 · Maximum 🪙 10000</div></div>
-      <div class="ml">${menuItem('↗ Withdraw winnings','withdraw')}${menuItem('🧾 Transaction history','txns')}</div>`;
-  },
-  withdraw() {
-    return head('Withdrawals') + `<div class="wc"><div class="muted">AVAILABLE WINNINGS</div><div class="big">🪙 ${S.wallet.winnings}</div>
-        <div class="note">Demo mode: this creates a request for the admin panel. No money moves and no bank or UPI details are needed.</div>
-        <label for="wamt">Amount (minimum 🪙 10)</label><input class="ain" id="wamt" type="number" inputmode="numeric">
-        <button class="btn" data-act="withdraw">Request withdrawal</button></div>
-      ${S.withdrawals.map(w => `<div class="wc"><b>🪙 ${w.amt}</b><div class="muted">${new Date(w.t).toLocaleString('en-IN')} · ${w.status}</div></div>`).join('')}`;
-  },
-  txns() {
-    return head('Transactions') + (S.txns.length
-      ? `<div class="ml">${S.txns.map(x => `<div class="mit"><span>${esc(x.label)}<br><span class="muted">${new Date(x.t).toLocaleString('en-IN')}</span></span><b style="white-space:nowrap;color:${x.amt < 0 ? 'var(--p)' : 'var(--grn)'}">${x.amt > 0 ? '+' : ''}${x.amt}</b></div>`).join('')}</div>`
-      : empty('No transactions yet', 'Top-ups, entry fees and prizes appear here.'));
-  },
-  settings() {
-    const u = S.user;
-    return head('Account Settings') + `<div class="wc">
-        <label for="sname">Display name</label><input class="ain" id="sname" maxlength="24" value="${esc(u.name)}">
-        <label for="sign">Free Fire MAX in-game name</label><input class="ain" id="sign" maxlength="24" value="${esc(u.ign)}">
-        <label for="suid">Free Fire MAX UID</label><input class="ain" id="suid" inputmode="numeric" maxlength="12" value="${esc(u.uid)}">
-        <button class="btn" data-act="saveProfile">Save</button></div>
-      <div class="wc"><div class="muted" style="margin-bottom:10px">Erases everything this demo saved in this browser.</div>
-        <button class="btn alt" data-act="reset">Reset demo data</button></div>`;
-  },
-  team() {
-    return head('My Esports Team') + `<div class="wc">
-      <label for="tname">Team name</label><input class="ain" id="tname" maxlength="30" value="${esc(S.team.name)}">
-      <label for="tmem">Members (one per line, up to 4)</label><textarea class="ain" id="tmem" maxlength="200">${esc(S.team.members)}</textarea>
-      <button class="btn" data-act="saveTeam">Save team</button></div>`;
-  },
-  private() {
-    return head('Join Private Tournament') + `<div class="wc"><label for="pcode">Tournament code</label><input class="ain" id="pcode" maxlength="12" autocapitalize="characters" placeholder="Enter code">
-      <button class="btn" data-act="findPrivate">Find tournament</button><div class="muted" style="margin-top:10px">Demo code to try: IGNIX1</div></div>`;
-  },
-  support() {
-    return head('Customer Support') + `<div class="wc">
-        <label for="tsub">Subject</label><input class="ain" id="tsub" maxlength="60">
-        <label for="tmsg">Message</label><textarea class="ain" id="tmsg" maxlength="500"></textarea>
-        <button class="btn" data-act="ticket">Submit ticket</button>
-        <div class="muted" style="margin-top:10px">Demo tickets stay in this browser and reach only the admin panel here.</div></div>
-      ${S.tickets.map(t => `<div class="wc"><b>${esc(t.sub)}</b><div class="muted">${t.reply ? 'Answered' : 'Open'}</div><div>${esc(t.msg)}</div>${t.reply ? `<div class="note">Reply: ${esc(t.reply)}</div>` : ''}</div>`).join('')}`;
-  },
-  admin() {
-    const field = (id, label, value = '', type = 'text') => `<label for="${id}">${label}</label><input class="ain" id="${id}" type="${type}" value="${value}">`;
-    const small = (act, label, id, cls = 'alt') => `<button class="btn sm ${cls === 'alt' ? 'alt' : ''}" data-act="${act}" data-id="${id}">${label}</button>`;
-    const matches = S.matches.slice().reverse().map(m => {
-      const j = S.joined[m.id];
-      let body = '';
-      if (m.status === 'upcoming') body = `<div class="row"><input class="ain" id="room-${m.id}" placeholder="Room ID" aria-label="Room ID" value="${esc(m.room)}"><input class="ain" id="pass-${m.id}" placeholder="Password" aria-label="Room password" value="${esc(m.pass)}"></div>
-        <div class="row">${small('room','Save room',m.id)}${small('live','Start match',m.id,'main')}${small('cancel','Cancel',m.id)}</div>`;
-      else if (m.status === 'live') body = `${j ? `<div class="row"><input class="ain" id="won-${m.id}" type="number" placeholder="Coins won" aria-label="Coins won by ${esc(j.ign)}"><input class="ain" id="kills-${m.id}" type="number" placeholder="Kills" aria-label="Kills"></div>` : ''}
-        <div class="row">${small('result','Publish result',m.id,'main')}${small('cancel','Cancel',m.id)}</div>`;
-      else if (!j) body = small('remove','Delete',m.id);
-      return `<div class="wc"><b>#IGX${m.id} · ${esc(m.title)}</b><div class="muted">${m.cat} · ${m.status}${m.code ? ' · code ' + esc(m.code) : ''}${j ? ' · your player: ' + esc(j.ign) : ''}</div><div style="margin-top:8px">${body}</div></div>`;
-    }).join('');
-    const pending = S.withdrawals.map((w, i) => w.status !== 'Pending' ? '' : `<div class="wc"><b>Withdrawal 🪙 ${w.amt}</b><div class="row" style="margin-top:8px">${small('approve','Mark paid (demo)',i,'main')}${small('reject','Reject',i)}</div></div>`).join('');
-    const tickets = S.tickets.map((t, i) => t.reply ? '' : `<div class="wc"><b>Ticket: ${esc(t.sub)}</b><div>${esc(t.msg)}</div><input class="ain" id="rep-${i}" placeholder="Your reply" aria-label="Reply">${small('reply','Send reply',i,'main')}</div>`).join('');
-    return head('Admin (demo)') + `<div class="wc"><div class="note">No password here. A real admin panel needs a server that checks who you are.</div>
-        <b>Create match</b>
-        ${field('a-title','Title')}
-        <label for="a-cat">Category</label><select class="ain" id="a-cat">${CATS.map(c => `<option>${c}</option>`).join('')}</select>
-        <div class="row"><div>${field('a-fee','Entry fee','10','number')}</div><div>${field('a-prize','Prize pool','100','number')}</div></div>
-        <div class="row"><div>${field('a-kill','Per kill','0','number')}</div><div>${field('a-slots','Slots','32','number')}</div></div>
-        ${field('a-time','Date and time','Today, 10:00 PM')}
-        ${field('a-code','Private code (leave blank for public)')}
-        <button class="btn" data-act="create">Create match</button></div>
-      ${pending}${tickets}${matches}`;
-  }
+home() {
+const list = D.matches.filter(m => m.category === cat && !m.is_private && (m.status === 'upcoming' || m.status === 'live') && (!openOnly || (m.status === 'upcoming' && left(m) > 0)));
+return topbar(true) + `<div class="tabs">${CATS.map(c => `<button class="tab ${c === cat ? 'act' : ''}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div>
+<div class="list">${list.map(card).join('') || empty('No matches here yet', D.admin ? 'Create one from Profile → Admin panel.' : 'New tournaments appear here as soon as the organiser adds them.')}</div>`;
+},
+matches() {
+const states = {upcoming: ['upcoming'], live: ['live'], played: ['done','cancelled']}[mtab];
+const list = D.matches.filter(m => D.mine[m.id] && states.includes(m.status));
+return topbar(false) + `<div class="tabs">${[['upcoming','Upcoming'],['live','Live'],['played','Played']].map(([k, n]) => `<button class="tab ${k === mtab ? 'act' : ''}" data-act="mtab" data-v="${k}">${n}</button>`).join('')}</div>
+${list.length ? `<div class="list">${list.map(card).join('')}</div>` : empty('No matches here yet', 'Join a tournament from Home and it will show up here.')}`;
+},
+board() {
+const rows = D.board[period];
+const tabs = `<div class="lh2">${[['week','Weekly'],['month','Monthly'],['all','All time']].map(([k, n]) => `<button class="tab ${k === period ? 'act' : ''}" data-act="period" data-v="${k}">${n}</button>`).join('')}</div>`;
+if (!rows) return topbar(false) + tabs + empty('Loading…', '');
+if (!rows.length) return topbar(false) + tabs + empty('No results yet', 'Rankings appear after a match result is published.');
+const score = r => `${r.prize ? `₹${r.prize} · ` : ''}${r.kills} kills`;
+const pod = i => rows[i] ? `<div class="pu">${i === 0 ? '<span>👑</span>' : `<span>#${i + 1}</span>`}${av(rows[i].name, i === 0 ? 72 : 58)}<strong>${esc(rows[i].name)}${rows[i].is_you ? ' (You)' : ''}</strong><span style="color:var(--grn)">${score(rows[i])}</span></div>` : '<div class="pu"></div>';
+return topbar(false) + tabs + `<div class="pod"><b>Top players</b><div class="muted">By prize money, then kills</div>
+<div class="pr2">${pod(1)}${pod(0)}${pod(2)}</div>
+${rows.slice(3).map((r, i) => `<div class="rk"><b>${i + 4}</b>${av(r.name, 34)}<div>${esc(r.name)}${r.is_you ? ' (You)' : ''}<small>${score(r)}</small></div></div>`).join('')}</div>`;
+},
+profile() {
+const u = D.me, joined = Object.values(D.mine);
+return head('Profile') + `<div class="prof">${av(u.name, 78)}<div class="pn">${esc(u.name)}</div><div class="pt">${u.ign ? esc(u.ign) : 'No in-game name yet'}</div><div class="pp">✉️ ${esc(session?.email)}</div></div>
+<div class="bg">
+<button class="bb" data-act="nav" data-r="matches"><small>Matches joined</small><span class="v">${joined.length}</span></button>
+<button class="bb" data-act="nav" data-r="board"><small>Prizes won</small><span class="v">₹${joined.reduce((a, e) => a + e.prize, 0)}</span></button>
+</div>
+<div class="ml">${menuItem('👤 Account Settings','settings')}${menuItem('👥 My Esports Team','team')}${menuItem('🏆 Join Private Tournament','private')}${menuItem('❓ Customer Support','support')}</div>
+<div class="ml">${D.admin ? menuItem('🛠 Admin panel','admin') : ''}<button class="mit" data-act="logout"><span>🚪 Log out</span><span>›</span></button></div>
+<p class="muted" style="text-align:center">Version 2.0.0</p>`;
+},
+settings() {
+const u = D.me;
+return head('Account Settings') + `<div class="wc">
+<label for="sname">Display name</label><input class="ain" id="sname" maxlength="24" value="${esc(u.name)}">
+<label for="sign">Free Fire MAX in-game name</label><input class="ain" id="sign" maxlength="24" value="${esc(u.ign)}">
+<label for="suid">Free Fire MAX UID</label><input class="ain" id="suid" inputmode="numeric" maxlength="12" value="${esc(u.game_uid)}">
+<button class="btn" data-act="saveProfile">Save</button></div>
+<div class="wc"><label for="npw">New password (at least 8 characters)</label><input class="ain" id="npw" type="password" autocomplete="new-password">
+<button class="btn alt" data-act="password">Change password</button></div>`;
+},
+team() {
+return head('My Esports Team') + `<div class="wc">
+<label for="tname">Team name</label><input class="ain" id="tname" maxlength="30" value="${esc(D.me.team_name)}">
+<label for="tmem">Members (one per line, up to 4)</label><textarea class="ain" id="tmem" maxlength="200">${esc(D.me.team_members)}</textarea>
+<button class="btn" data-act="saveTeam">Save team</button></div>`;
+},
+private() {
+return head('Join Private Tournament') + `<div class="wc"><label for="pcode">Tournament code</label><input class="ain" id="pcode" maxlength="12" autocapitalize="characters" placeholder="Enter code">
+<button class="btn" data-act="findPrivate">Find tournament</button></div>`;
+},
+support() {
+const own = D.tickets.filter(t => t.user_id === D.me.id);
+return head('Customer Support') + `<div class="wc">
+<label for="tsub">Subject</label><input class="ain" id="tsub" maxlength="60">
+<label for="tmsg">Message</label><textarea class="ain" id="tmsg" maxlength="500"></textarea>
+<button class="btn" data-act="ticket">Send to organiser</button></div>
+${own.map(t => `<div class="wc"><b>${esc(t.subject)}</b><div class="muted">${t.reply ? 'Answered' : 'Open'}</div><div>${esc(t.message)}</div>${t.reply ? `<div class="note">Reply: ${esc(t.reply)}</div>` : ''}</div>`).join('')}`;
+},
+admin() {
+if (!D.admin) return head('Admin') + empty('Admins only', '');
+const field = (id, label, value = '', type = 'text') => `<label for="${id}">${label}</label><input class="ain" id="${id}" type="${type}" value="${value}">`;
+const small = (act, label, id, main) => `<button class="btn sm ${main ? '' : 'alt'}" data-act="${act}" data-id="${id}">${label}</button>`;
+const soon = new Date(Date.now() + 2 * 36e5); soon.setMinutes(0, 0, 0);
+const local = new Date(soon - soon.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+const tickets = D.tickets.filter(t => !t.reply).map(t => `<div class="wc"><b>Ticket: ${esc(t.subject)}</b><div class="muted">From ${esc(t.profiles?.name)}${t.profiles?.ign ? ' · ' + esc(t.profiles.ign) : ''}</div><div>${esc(t.message)}</div><input class="ain" id="rep-${t.id}" placeholder="Your reply" aria-label="Reply" maxlength="500">${small('reply', 'Send reply', t.id, true)}</div>`).join('');
+const matches = D.matches.slice().sort((a, b) => b.id - a.id).map(m => {
+const s = D.secrets[m.id] || {}, list = D.players[m.id] || [];
+const names = list.map((e, i) => `<div class="muted">${i + 1}. ${esc(e.ign)} · UID ${esc(e.game_uid)}</div>`).join('') || '<div class="muted">No players yet</div>';
+let body = '';
+if (m.status === 'upcoming') body = `${names}<div class="row" style="margin-top:8px"><input class="ain" id="room-${m.id}" placeholder="Room ID" aria-label="Room ID" maxlength="40" value="${esc(s.room_id)}"><input class="ain" id="pass-${m.id}" placeholder="Password" aria-label="Room password" maxlength="40" value="${esc(s.room_pass)}"></div>
+<div class="row">${small('room', 'Save room', m.id)}${small('live', 'Start match', m.id, true)}${small('cancel', 'Cancel', m.id)}</div>${m.filled ? '' : `<div class="row" style="margin-top:8px">${small('remove', 'Delete', m.id)}</div>`}`;
+else if (m.status === 'live') body = `${list.map(e => `<div class="muted" style="margin-top:6px">${esc(e.ign)} · UID ${esc(e.game_uid)}</div><div class="row res" data-entry="${e.id}"><input class="ain k" type="number" inputmode="numeric" min="0" placeholder="Kills" aria-label="Kills by ${esc(e.ign)}"><input class="ain p" type="number" inputmode="numeric" min="0" placeholder="Prize ₹" aria-label="Prize for ${esc(e.ign)}"></div>`).join('') || names}
+<div class="row">${small('result', 'Publish result', m.id, true)}${small('cancel', 'Cancel', m.id)}</div>`;
+return `<div class="wc" data-match="${m.id}"><b>#IGX${m.id} · ${esc(m.title)}</b><div class="muted">${m.category} · ${m.status} · ${when(m.starts_at)} · ${m.filled}/${m.slots}${s.code ? ' · code ' + esc(s.code) : ''}</div><div style="margin-top:8px">${body}</div></div>`;
+}).join('');
+return head('Admin panel') + `<div class="wc"><b>Create match</b>
+${field('a-title', 'Title')}
+<label for="a-cat">Category</label><select class="ain" id="a-cat">${CATS.map(c => `<option>${c}</option>`).join('')}</select>
+<div class="row"><div>${field('a-prize', 'Prize pool ₹', '0', 'number')}</div><div>${field('a-kill', 'Per kill ₹', '0', 'number')}</div></div>
+${field('a-slots', 'Slots', '48', 'number')}
+${field('a-time', 'Date and time', local, 'datetime-local')}
+${field('a-code', 'Private code (leave blank for public)')}
+<div class="note">Entry is always free. Offer a prize only if you or a sponsor will pay it.</div>
+<button class="btn" data-act="create">Create match</button></div>
+${tickets}${matches}`;
+}
 };
 
 function render() {
-  const x = document.querySelector('#view .tabs')?.scrollLeft || 0;
-  $('view').innerHTML = V[route]();
-  const tabs = document.querySelector('#view .tabs'); if (tabs) tabs.scrollLeft = x;
-  document.querySelectorAll('.ni').forEach(b => b.classList.toggle('act', b.dataset.r === route));
+if (!D.me) return;
+const x = document.querySelector('#view .tabs')?.scrollLeft || 0;
+$('view').innerHTML = V[route]();
+const tabs = document.querySelector('#view .tabs'); if (tabs) tabs.scrollLeft = x;
+document.querySelectorAll('.ni').forEach(b => b.classList.toggle('act', b.dataset.r === route));
 }
 function go(r) {
-  if (['home','matches','board','profile'].includes(r)) stack = [];
-  else if (r !== route) stack.push(route);
-  if (r !== route && standalone()) history.pushState({}, '');   // lets the phone's back button work
-  route = r; resetArmed = false; closeSheet(); render(); window.scrollTo(0, 0);
+if (['home','matches','board','profile'].includes(r)) stack = [];
+else if (r !== route) stack.push(route);
+if (r !== route && standalone()) history.pushState({}, '');   // lets the phone's back button work
+route = r; closeSheet(); render(); window.scrollTo(0, 0);
+refresh();
 }
-const commit = msg => { save(); render(); if (msg) toast(msg); };
 
 /* ---------- login ---------- */
-const boxes = () => [...document.querySelectorAll('.otps input')];
-function startOtp(phone) {
-  otpPhone = phone;
-  otpCode = String(Math.floor(100000 + Math.random() * 900000));
-  resendAt = Date.now() + 30000;
-  $('pd').textContent = '+91 ' + phone;
-  $('code').textContent = otpCode;
-  $('otperr').textContent = '';
-  boxes().forEach(b => b.value = '');
-  show('otp'); boxes()[0].focus();
-  clearInterval(timer);
-  const tick = () => {
-    const s = Math.ceil((resendAt - Date.now()) / 1000);
-    $('resend').innerHTML = s > 0 ? `Resend code in <b>0:${String(s).padStart(2,'0')}</b>` : '<button class="link" data-act="resend">Resend code</button>';
-    if (s <= 0) clearInterval(timer);
-  };
-  timer = setInterval(tick, 1000); tick();
+function setAuth(mode) {
+authMode = mode;
+const up = mode === 'signup';
+$('authTitle').textContent = up ? 'Create your account' : 'Log in';
+$('authSub').textContent = up ? 'Free to join. No payment needed.' : 'Use your email and password.';
+$('nameRow').classList.toggle('hide', !up);
+$('pw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
+$('authBtn').textContent = up ? 'Create account' : 'Log in';
+$('swapText').textContent = up ? 'Already have an account?' : 'New here?';
+$('swapBtn').textContent = up ? 'Log in' : 'Create account';
+$('autherr').textContent = '';
 }
-function verify() {
-  if (boxes().map(b => b.value).join('') !== otpCode) { $('otperr').textContent = 'That code does not match. Check the code above.'; return; }
-  if (S.user.phone && S.user.phone !== otpPhone) {           // a different number gets a fresh account
-    const f = seed(); Object.assign(S, {user:f.user, wallet:f.wallet, txns:[], joined:{}, withdrawals:[], tickets:[], team:f.team});
-  }
-  S.user.phone = otpPhone; S.loggedIn = true; save();
-  clearInterval(timer); route = 'home'; stack = []; show('main'); render();
+const NOT_READY = 'Sign-up is not switched on yet. The organiser needs to turn off “Confirm email” in Supabase.';
+async function submitAuth() {
+const email = val('em').toLowerCase(), password = $('pw').value, name = val('rname'), up = authMode === 'signup';
+const err = m => { $('autherr').textContent = m; };
+if (up && !name) return err('Enter your name.');
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Enter a valid email address.');
+if (password.length < (up ? 8 : 1)) return err(up ? 'Use at least 8 characters for the password.' : 'Enter your password.');
+err(''); $('authBtn').disabled = true;
+try {
+const d = up
+? await http('/auth/v1/signup', {method: 'POST', body: {email, password, data: {name: name.slice(0, 24)}}})
+: await http('/auth/v1/token?grant_type=password', {method: 'POST', body: {email, password}});
+if (!d?.access_token) return err(NOT_READY);
+keep(d); $('pw').value = '';
+await enter();
+} catch (e) {
+err({
+invalid_credentials: 'Wrong email or password.',
+user_already_exists: 'That email already has an account. Log in instead.',
+email_address_not_authorized: NOT_READY, over_email_send_rate_limit: NOT_READY, email_not_confirmed: NOT_READY
+}[e.code] || e.message);
+} finally { $('authBtn').disabled = false; }
+}
+async function enter() {
+D = blank(); route = 'home'; stack = [];
+show('main'); $('view').innerHTML = empty('Loading…', '');
+try { await load(); render(); }
+catch (e) {
+if (session) $('view').innerHTML = empty('Could not load', esc(e.message)) + '<div class="list"><button class="btn" data-act="retry">Try again</button><button class="btn alt" data-act="logout">Log out</button></div>';
+else toast(e.message);
+}
+}
+function signedOut() {
+setSession(null); D = blank(); privateMatch = null; privateCode = ''; closeSheet(); $('toast').classList.add('hide');
+setAuth('login'); show('login');
 }
 
 /* ---------- match actions ---------- */
 function details(id) {
-  const m = find(id); if (!m) return;
-  const j = S.joined[m.id];
-  sheet(`<h3>${esc(m.title)} · #IGX${m.id}</h3>
-    <p>${m.cat} · ${m.map}<br>📅 ${esc(m.time)}<br>Entry: ${m.fee ? '🪙 ' + m.fee : 'Free'} · Prize pool: 🪙 ${m.prize}${m.perKill ? ` · 🪙 ${m.perKill} per kill` : ''}<br>Spots: ${filled(m)} of ${m.slots} filled · Status: ${m.status}</p>
-    ${j ? `<div class="note">You joined as <b>${esc(j.ign)}</b> (UID ${esc(j.uid)}).<br>${m.status === 'done' ? `Result: ${j.kills} kills, 🪙 ${j.won} won.` : m.status === 'cancelled' ? 'Cancelled. Your entry fee was returned.' : m.room ? `Room ID: <b>${esc(m.room)}</b> · Password: <b>${esc(m.pass)}</b>` : 'The room ID and password appear here once the admin adds them.'}</div>` : ''}
-    <p class="muted">Rules: join with your own account, be in the room before the start time, and no hacks or teaming in solo matches.</p>
-    ${!j && m.status === 'upcoming' && left(m) ? `<button class="btn" data-act="join" data-id="${m.id}">Join match</button>` : ''}`);
+const m = find(id); if (!m) return;
+const j = D.mine[m.id], s = D.secrets[m.id];
+sheet(`<h3>${esc(m.title)} · #IGX${m.id}</h3>
+<p>${m.category} · ${esc(m.map)}<br>📅 ${when(m.starts_at)}<br>Entry: Free · ${prizeText(m)}<br>Spots: ${m.filled} of ${m.slots} filled · Status: ${m.status}</p>
+${j ? `<div class="note">You joined as <b>${esc(j.ign)}</b> (UID ${esc(j.game_uid)}).<br>${m.status === 'done' ? `Result: ${j.kills} kills${j.prize ? `, ₹${j.prize} won. The organiser pays prizes outside the app.` : '.'}` : m.status === 'cancelled' ? 'This match was cancelled.' : s?.room_id ? `Room ID: <b>${esc(s.room_id)}</b> · Password: <b>${esc(s.room_pass)}</b>` : 'The room ID and password appear here once the organiser adds them.'}</div>` : ''}
+<p class="muted">Rules: join with your own account, be in the room before the start time, and no hacks or teaming in solo matches.</p>
+${!j && m.status === 'upcoming' && left(m) ? `<button class="btn" data-act="join" data-id="${m.id}">Join match</button>` : ''}`);
 }
 function join(id) {
-  const m = find(id); if (!m) return;
-  if (S.joined[m.id] || m.status !== 'upcoming' || !left(m)) return details(id);
-  const short = m.fee - spendable();
-  sheet(`<h3>Join ${esc(m.title)}</h3><p>Entry: ${m.fee ? '🪙 ' + m.fee : 'Free'} · Your balance: 🪙 ${spendable()}</p>
-    ${short > 0
-      ? `<p>You need 🪙 ${short} more.</p><button class="btn" data-act="nav" data-r="wallet">Add demo coins</button>`
-      : `<label for="jign">Free Fire MAX in-game name</label><input class="ain" id="jign" maxlength="24" value="${esc(S.user.ign)}">
-         <label for="juid">Free Fire MAX UID</label><input class="ain" id="juid" inputmode="numeric" maxlength="12" value="${esc(S.user.uid)}">
-         <button class="btn" data-act="confirmJoin" data-id="${m.id}">${m.fee ? `Pay 🪙 ${m.fee} and join` : 'Join free'}</button>`}`);
-}
-function confirmJoin(id) {
-  const m = find(id);
-  if (!m || S.joined[m.id] || m.status !== 'upcoming' || !left(m)) return;
-  const ign = val('jign'), uid = val('juid');
-  if (ign.length < 2) return toast('Enter your in-game name');
-  if (!/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
-  if (spendable() < m.fee) return toast('Not enough coins');
-  const d = Math.min(S.wallet.deposit, m.fee), w = m.fee - d;
-  S.wallet.deposit -= d; S.wallet.winnings -= w;
-  S.joined[m.id] = {ign, uid, d, w, won:0, kills:0};
-  S.user.ign = ign; S.user.uid = uid;
-  if (m.fee) addTxn(`Entry: ${m.title} #IGX${m.id}`, -m.fee);
-  closeSheet(); commit('You are in. See My Matches.');
+const m = find(id); if (!m) return;
+if (D.mine[m.id] || m.status !== 'upcoming' || !left(m)) return details(id);
+sheet(`<h3>Join ${esc(m.title)}</h3><p>Entry is free.</p>
+<label for="jign">Free Fire MAX in-game name</label><input class="ain" id="jign" maxlength="24" value="${esc(D.me.ign)}">
+<label for="juid">Free Fire MAX UID</label><input class="ain" id="juid" inputmode="numeric" maxlength="12" value="${esc(D.me.game_uid)}">
+<button class="btn" data-act="confirmJoin" data-id="${m.id}">Join free</button>`);
 }
 
 const POLICY = {
-  privacy: ['Privacy Policy', 'What you type in this demo (number, names, team, tickets) is saved only in this browser. It is not sent to any server. Use Account Settings → Reset demo data to erase it.'],
-  terms: ['Terms & Conditions', 'This is a demonstration. Matches, players and prizes are samples. Coins have no cash value and no prize is paid.'],
-  refund: ['Refund Policy', 'No real money is taken, so there is nothing to refund. Inside the demo, a cancelled match returns its entry coins to your wallet.'],
-  contact: ['Contact Us', 'Email: support@ignixesports.com']
+privacy: ['Privacy Policy', 'We store your email, display name, in-game name, game UID, team, match entries, results and support messages in our database (run by Supabase, in Mumbai). The login service stores your password only in scrambled (hashed) form. Other players can see your display name, kills and prizes on the leaderboard. The organiser can see your match entries and support messages. To delete your account, send a support message.'],
+terms: ['Terms & Conditions', 'Every tournament is free to enter. No entry fee, deposit or bet is accepted. Prizes, when offered, come from the organiser or a sponsor and are paid outside the app. One account per player. No hacks, and no teaming in solo matches. The organiser’s result is final. Ignix Esports is not connected with Garena.'],
+refund: ['Refund Policy', 'Entry is free and the app takes no money, so there is nothing to refund.'],
+contact: ['Contact Us', 'Email: support@ignixesports.com']
 };
 
 /* ---------- actions ---------- */
 const A = {
-  download: () => download(),
-  open: () => { closeSheet(); if (S.loggedIn) { route = 'home'; stack = []; show('main'); render(); } else show('login'); },
-  land: () => show('land'),
-  top: () => window.scrollTo({top:0, behavior:'smooth'}),
-  menu: () => sheet(`<h3>Menu</h3><button class="mit" data-act="download"><span>Download App</span><span>›</span></button>${Object.entries(POLICY).map(([k, [t]]) => `<button class="mit" data-act="policy" data-v="${k}"><span>${esc(t)}</span><span>›</span></button>`).join('')}`),
-  policy: d => sheet(`<h3>${esc(POLICY[d.v][0])}</h3><p>${POLICY[d.v][1]}</p><p class="muted">Draft text. Have it reviewed before a real launch.</p>`),
-  close: closeSheet,
-  sendOtp: () => {
-    const p = val('ph');
-    if (!/^[6-9]\d{9}$/.test(p)) { $('pherr').textContent = 'Enter a valid 10-digit mobile number.'; return; }
-    $('pherr').textContent = ''; startOtp(p);
-  },
-  toLogin: () => { clearInterval(timer); show('login'); },
-  resend: () => startOtp(otpPhone),
-  verify,
-  logout: () => { S.loggedIn = false; save(); $('ph').value = ''; show(standalone() ? 'login' : 'land'); },
-  nav: d => go(d.r),
-  back: () => { route = stack.pop() || 'home'; render(); window.scrollTo(0, 0); },
-  cat: d => { cat = d.v; render(); },
-  toggleOpen: () => { openOnly = !openOnly; render(); },
-  mtab: d => { mtab = d.v; render(); },
-  period: d => { period = d.v; render(); },
-  details: d => details(d.id),
-  join: d => join(d.id),
-  confirmJoin: d => confirmJoin(d.id),
-  quick: d => { $('amt').value = d.v; $('addBtn').textContent = `Add 🪙 ${d.v} (demo)`; },
-  add: () => {
-    const n = whole(val('amt'));
-    if (!(n >= 5 && n <= 10000)) return toast('Enter a whole amount from 5 to 10000');
-    S.wallet.deposit += n; addTxn('Demo top-up', n); commit(`🪙 ${n} demo coins added. No money was charged.`);
-  },
-  withdraw: () => {
-    const n = whole(val('wamt'));
-    if (!(n >= 10)) return toast('Minimum withdrawal is 🪙 10');
-    if (n > S.wallet.winnings) return toast('That is more than your winnings');
-    S.wallet.winnings -= n; S.withdrawals.unshift({amt:n, status:'Pending', t:Date.now()}); addTxn('Withdrawal request (demo)', -n); commit('Request sent to the admin panel');
-  },
-  saveProfile: () => {
-    const name = val('sname'), uid = val('suid');
-    if (!name) return toast('Enter a display name');
-    if (uid && !/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
-    Object.assign(S.user, {name, ign: val('sign'), uid}); commit('Saved');
-  },
-  reset: (d, el) => {
-    if (!resetArmed) { resetArmed = true; el.textContent = 'Tap again to erase everything'; return; }
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    S = seed(); resetArmed = false; $('ph').value = ''; show(standalone() ? 'login' : 'land'); toast('Demo data erased');
-  },
-  saveTeam: () => {
-    const name = val('tname'), members = val('tmem');
-    if (!name) return toast('Enter a team name');
-    if (members.split('\n').filter(x => x.trim()).length > 4) return toast('A team can have up to 4 members');
-    S.team = {name, members}; commit('Team saved');
-  },
-  findPrivate: () => {
-    const c = val('pcode').toUpperCase();
-    const m = c && S.matches.find(x => x.code === c && x.status !== 'done' && x.status !== 'cancelled');
-    if (!m) return toast('No open tournament has that code');
-    join(m.id);
-  },
-  ticket: () => {
-    const sub = val('tsub'), msg = val('tmsg');
-    if (!sub || !msg) return toast('Add a subject and a message');
-    S.tickets.unshift({sub, msg, reply:''}); commit('Ticket submitted');
-  },
-  create: () => {
-    const title = val('a-title').toUpperCase(), time = val('a-time'), code = val('a-code').toUpperCase();
-    const fee = whole(val('a-fee')), prize = whole(val('a-prize')), kill = whole(val('a-kill')), slots = whole(val('a-slots'));
-    if (!title || !time) return toast('Add a title and time');
-    if ([fee, prize, kill].some(Number.isNaN) || !(slots >= 2 && slots <= 100)) return toast('Use whole numbers; slots from 2 to 100');
-    if (code && S.matches.some(m => m.code === code)) return toast('That code is already in use');
-    S.matches.push(M(S.nextId++, val('a-cat'), title.slice(0, 30), fee, prize, kill, slots, 0, time.slice(0, 30), code));
-    commit('Match created');
-  },
-  room: d => { const m = find(d.id); m.room = val('room-' + m.id); m.pass = val('pass-' + m.id); commit('Room details saved'); },
-  live: d => { const m = find(d.id); m.room = val('room-' + m.id); m.pass = val('pass-' + m.id); m.status = 'live'; commit('Match is live'); },
-  result: d => {
-    const m = find(d.id), j = S.joined[m.id];
-    if (m.status !== 'live') return;
-    if (j) {
-      const won = whole(val('won-' + m.id) || '0'), kills = whole(val('kills-' + m.id) || '0');
-      if (!(won <= m.prize) || Number.isNaN(kills)) return toast(`Coins won must be 0 to ${m.prize}`);
-      j.won = won; j.kills = kills;
-      if (won) { S.wallet.winnings += won; addTxn(`Prize: ${m.title} #IGX${m.id}`, won, 'prize'); }
-    }
-    m.status = 'done'; commit('Result published');
-  },
-  cancel: d => {
-    const m = find(d.id), j = S.joined[m.id];
-    if (m.status === 'done' || m.status === 'cancelled') return;
-    m.status = 'cancelled';
-    if (j && j.d + j.w) { S.wallet.deposit += j.d; S.wallet.winnings += j.w; addTxn(`Refund: ${m.title} #IGX${m.id}`, j.d + j.w); }
-    commit('Match cancelled and entry returned');
-  },
-  remove: d => { if (!S.joined[d.id]) { S.matches = S.matches.filter(m => m.id !== Number(d.id)); commit('Match deleted'); } },
-  approve: d => { const w = S.withdrawals[d.id]; if (w?.status !== 'Pending') return; w.status = 'Paid (demo)'; commit('Marked paid'); },
-  reject: d => { const w = S.withdrawals[d.id]; if (w?.status !== 'Pending') return; w.status = 'Rejected'; S.wallet.winnings += w.amt; addTxn('Withdrawal rejected', w.amt); commit('Rejected and returned'); },
-  reply: d => { const r = val('rep-' + d.id); if (!r) return toast('Write a reply first'); S.tickets[d.id].reply = r; commit('Reply sent'); }
+download: () => { download(); },   // not awaited, so an unanswered install prompt cannot lock the button
+land: () => show('land'),
+top: () => window.scrollTo({top: 0, behavior: 'smooth'}),
+menu: () => sheet(`<h3>Menu</h3><button class="mit" data-act="download"><span>Download App</span><span>›</span></button>${Object.entries(POLICY).map(([k, [t]]) => `<button class="mit" data-act="policy" data-v="${k}"><span>${esc(t)}</span><span>›</span></button>`).join('')}`),
+policy: d => sheet(`<h3>${esc(POLICY[d.v][0])}</h3><p>${POLICY[d.v][1]}</p>`),
+close: closeSheet,
+swapAuth: () => setAuth(authMode === 'login' ? 'signup' : 'login'),
+retry: () => enter(),
+logout: async () => {
+const t = session?.access;
+signedOut(); if (!standalone()) show('land');
+if (t) await http('/auth/v1/logout?scope=local', {method: 'POST', token: t}).catch(() => {});
+},
+nav: d => go(d.r),
+back: () => { route = stack.pop() || 'home'; render(); window.scrollTo(0, 0); refresh(); },
+reload: async () => { await refresh(); toast('Updated'); },
+cat: d => { cat = d.v; render(); },
+toggleOpen: () => { openOnly = !openOnly; render(); },
+mtab: d => { mtab = d.v; render(); },
+period: async d => { period = d.v; render(); await refresh(); },
+details: d => details(d.id),
+join: d => join(d.id),
+confirmJoin: async d => {
+const m = find(d.id); if (!m) return;
+const ign = val('jign'), uid = val('juid');
+if (ign.length < 2) return toast('Enter your in-game name');
+if (!/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
+try { await rpc('join_match', {p_match_id: m.id, p_ign: ign, p_uid: uid, p_code: m.is_private ? privateCode : null}); }
+catch (e) { await refresh(); throw e; }
+closeSheet(); await refresh(true); toast('You are in. See My Matches.');
+},
+saveProfile: async () => {
+const name = val('sname'), uid = val('suid');
+if (!name) return toast('Enter a display name');
+if (uid && !/^\d{6,12}$/.test(uid)) return toast('UID should be 6 to 12 digits');
+await change('PATCH', `profiles?id=eq.${D.me.id}`, {name, ign: val('sign'), game_uid: uid});
+await refresh(true); toast('Saved');
+},
+password: async () => {
+const password = $('npw').value;
+if (password.length < 8) return toast('Use at least 8 characters');
+await http('/auth/v1/user', {method: 'PUT', body: {password}, token: await token()});
+$('npw').value = ''; toast('Password changed');
+},
+saveTeam: async () => {
+const name = val('tname'), members = val('tmem');
+if (!name) return toast('Enter a team name');
+if (members.split('\n').filter(x => x.trim()).length > 4) return toast('A team can have up to 4 members');
+await change('PATCH', `profiles?id=eq.${D.me.id}`, {team_name: name, team_members: members});
+await refresh(true); toast('Team saved');
+},
+findPrivate: async () => {
+const code = val('pcode').toUpperCase();
+const rows = code ? await rpc('find_private', {p_code: code}) : [];
+if (!rows.length) return toast('No open tournament has that code');
+privateMatch = rows[0]; privateCode = code;
+join(privateMatch.id);
+},
+ticket: async () => {
+const subject = val('tsub'), message = val('tmsg');
+if (!subject || !message) return toast('Add a subject and a message');
+await db('tickets', {method: 'POST', body: {subject, message}});
+await refresh(true); toast('Sent to the organiser');
+},
+create: async () => {
+const title = val('a-title'), time = val('a-time'), code = val('a-code').toUpperCase();
+const prize = whole(val('a-prize') || '0'), kill = whole(val('a-kill') || '0'), slots = whole(val('a-slots'));
+if (!title || !time) return toast('Add a title, date and time');
+if (Number.isNaN(prize) || Number.isNaN(kill) || !(slots >= 2 && slots <= 100)) return toast('Use whole numbers; slots from 2 to 100');
+if (code && !/^[A-Z0-9]{6,12}$/.test(code)) return toast('Private code: 6 to 12 letters or digits');
+await rpc('create_match', {p_category: val('a-cat'), p_title: title.slice(0, 30), p_prize: prize, p_per_kill: kill, p_slots: slots, p_starts_at: new Date(time).toISOString(), p_code: code});
+await refresh(true); toast('Match created');
+},
+room: async d => { await saveRoom(d.id); await refresh(true); toast('Room details saved'); },
+live: async d => {
+await saveRoom(d.id);
+await change('PATCH', `matches?id=eq.${d.id}&status=eq.upcoming`, {status: 'live'});
+await refresh(true); toast('Match is live');
+},
+result: async d => {
+const rows = [...document.querySelectorAll(`[data-match="${d.id}"] .res`)].map(r => ({
+entry_id: Number(r.dataset.entry), kills: whole(r.querySelector('.k').value || '0'), prize: whole(r.querySelector('.p').value || '0')
+}));
+if (rows.some(r => Number.isNaN(r.kills) || Number.isNaN(r.prize))) return toast('Use whole numbers for kills and prizes');
+await rpc('publish_result', {p_match_id: Number(d.id), p_results: rows});
+await refresh(true); toast('Result published');
+},
+cancel: async (d, el) => {
+if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Tap again'; return; }
+await change('PATCH', `matches?id=eq.${d.id}&status=in.(upcoming,live)`, {status: 'cancelled'});
+await refresh(true); toast('Match cancelled');
+},
+remove: async (d, el) => {
+if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Tap again to delete'; return; }
+await change('DELETE', `matches?id=eq.${d.id}`);
+await refresh(true); toast('Match deleted');
+},
+reply: async d => {
+const reply = val('rep-' + d.id);
+if (!reply) return toast('Write a reply first');
+await change('PATCH', `tickets?id=eq.${d.id}`, {reply});
+await refresh(true); toast('Reply sent');
+}
 };
+const saveRoom = id => change('PATCH', `match_secrets?match_id=eq.${id}`, {room_id: val('room-' + id), room_pass: val('pass-' + id)});
 
 /* ---------- events ---------- */
+const busy = new Set();
+async function run(el) {
+const name = el.dataset.act, lock = name + (el.dataset.id || '');
+if (!A[name] || busy.has(lock)) return;
+busy.add(lock);
+try { await A[name](el.dataset, el); }
+catch (e) { toast(e.message); }
+finally { busy.delete(lock); }
+}
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-act]');
-  if (el) return A[el.dataset.act]?.(el.dataset, el);
-  if (e.target.id === 'sheet') closeSheet();
+const el = e.target.closest('[data-act]');
+if (el) return run(el);
+if (e.target.id === 'sheet') closeSheet();
 });
-document.addEventListener('input', e => {
-  const t = e.target;
-  if (t.id === 'amt') $('addBtn').textContent = `Add 🪙 ${t.value || 0} (demo)`;
-  if (t.id === 'ph') t.value = t.value.replace(/\D/g, '');
-  if (t.closest('.otps')) {
-    const all = boxes(), digits = t.value.replace(/\D/g, '');
-    let i = all.indexOf(t);
-    t.value = '';
-    for (const c of digits) { if (i < 6) all[i++].value = c; }
-    if (digits) all[Math.min(i, 5)].focus();
-  }
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeSheet();
-  if (e.key === 'Enter' && e.target.id === 'ph') A.sendOtp();
-  if (e.key === 'Enter' && e.target.closest('.otps')) verify();
-  if (e.key === 'Backspace' && e.target.closest('.otps') && !e.target.value) {
-    const all = boxes(), i = all.indexOf(e.target);
-    if (i > 0) { all[i - 1].value = ''; all[i - 1].focus(); e.preventDefault(); }
-  }
-});
+$('authForm').addEventListener('submit', e => { e.preventDefault(); if (!$('authBtn').disabled) submitAuth(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* keep match lists fresh while the app is open */
+const auto = () => { if (screen === 'main' && session && !document.hidden && LIVE.includes(route) && D.loaded) refresh(); };
+setInterval(auto, 30000);
+document.addEventListener('visibilitychange', auto);
 
 /* ---------- install ---------- */
-const framed = window.self !== window.top;
 const standalone = () => ['standalone','fullscreen'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
 let installEvent = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
 window.addEventListener('appinstalled', () => { installEvent = null; closeSheet(); toast('Installed. Open Ignix Esports from your home screen.'); });
 
 async function download() {
-  closeSheet();
-  if (framed) return sheet('<h3>This is a preview</h3><p>Installing works only after the site is on your own web address.</p><button class="btn" data-act="open">Preview the app here</button>');
-  if (installEvent) {
-    const e = installEvent; installEvent = null;
-    await e.prompt();
-    const {outcome} = await e.userChoice;
-    if (outcome === 'accepted') toast('Downloading. It will appear on your home screen.');
-    return;
-  }
-  const steps = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-    ? '1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Tap <b>Add to Home Screen</b>.'
-    : '1. Open this page in Chrome.<br>2. Tap the ⋮ menu.<br>3. Tap <b>Install app</b> or <b>Add to Home screen</b>.';
-  sheet(`<h3>Download Ignix Esports</h3><p>${steps}</p><p class="muted">Already installed? Open Ignix Esports from your home screen.</p>`);
+closeSheet();
+if (installEvent) {
+const e = installEvent; installEvent = null;
+await e.prompt();
+const {outcome} = await e.userChoice;
+if (outcome === 'accepted') toast('Downloading. It will appear on your home screen.');
+return;
 }
-if ('serviceWorker' in navigator && !framed && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+const steps = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+? '1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Tap <b>Add to Home Screen</b>.'
+: '1. Open this page in Chrome.<br>2. Tap the ⋮ menu.<br>3. Tap <b>Install app</b> or <b>Add to Home screen</b>.';
+sheet(`<h3>Download Ignix Esports</h3><p>${steps}</p><p class="muted">Already installed? Open Ignix Esports from your home screen.</p>`);
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('popstate', () => {
-  if (!standalone() || screen !== 'main') return;
-  if (!$('sheet').classList.contains('hide')) closeSheet();
-  else if (route !== 'home') A.back();
+if (!standalone() || screen !== 'main') return;
+if (!$('sheet').classList.contains('hide')) closeSheet();
+else if (route !== 'home') run({dataset: {act: 'back'}});
 });
 
 /* ---------- start ---------- */
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({screen, route, stack, cat, openOnly, mtab, period}));
-function boot(d) {
-  if (standalone()) {                     // opened from the home screen: go straight into the app
-    $('loginBack').classList.add('hide');
-    if (S.loggedIn) A.open(); else show('login');
-  } else if (framed && d && d.screen === 'main' && S.loggedIn) {
-    ({route = 'home', stack = [], cat = 'SOLO BR', openOnly = false, mtab = 'upcoming', period = 'week'} = d);
-    show('main'); render();
-  } else show('land');
-}
-hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+setAuth('login');
+if (standalone()) {                     // opened from the home screen: go straight into the app
+$('loginBack').classList.add('hide');
+if (session) enter(); else show('login');
+} else show('land');
 })();
 </script>
 </body>

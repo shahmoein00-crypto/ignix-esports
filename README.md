@@ -1,40 +1,33 @@
 # Ignix Esports
 
-Installable web app (PWA) for a Free Fire MAX tournament platform.
-**This is a demo:** no real money, no SMS, no server.
+Installable web app (PWA) for free-entry Free Fire MAX tournaments, with real accounts and a shared database on Supabase.
 
 ## Files
 
-- `index.html`: the whole app (landing page, login, screens, styles and logic)
-- `manifest.webmanifest`: install name, colours and icons
-- `sw.js`: service worker that keeps an offline copy
-- `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`: app icons
+- `index.html`: the built app that is served (landing page, styles and script)
+- `src/app.js`: readable copy of the app's script (the same code, inside `index.html`)
+- `manifest.webmanifest`, `sw.js`, icons: installing and offline start
+- `supabase/schema.sql`: tables, security rules and server functions, as applied to the database
 - `netlify.toml`: Netlify static-site settings
 
-No build step and no packages to install.
+No build step and no packages. If you edit the script, edit it inside `index.html` and keep `src/app.js` the same.
 
-## How it behaves
+## How it works
 
-- In a browser: a landing page with a **Download App** button.
-- Installed on the home screen: opens straight into login or the app.
-- Login: any valid Indian mobile number. The code is shown on screen.
-- Data is saved in the browser (`localStorage` key `ignix_demo_v1`), separately on each device.
-- Admin panel: Profile → Admin panel (demo). It has no password.
-- Private tournament code: `IGNIX1`
-
-## Not built yet
-
-Server, shared database, real OTP, payments and secure admin login.
-Do not use this to collect real payments or sensitive information.
+- In a browser: a landing page with a **Download App** button. Installed: opens straight into login or the app.
+- Login: email and password (Supabase Auth). "Confirm email" must be off, because no email service is set up.
+- Organiser: an account listed in the `public.admins` table gets Profile → Admin panel.
+- Entry is always free. The app takes no payments. Prizes, if any, are paid by the organiser outside the app.
 
 ## For anyone editing (people or AI tools)
 
-- Keep the files in the top level; the app expects them there.
-- Pass any user-typed text through `esc()` before showing it.
-- Keep the demo labels until there is a real backend.
-- If you add or rename a file the app needs offline, update `FILES` and `CACHE` in `sw.js`.
-- Test locally with `python -m http.server 8000`, then open `http://localhost:8000`.
+- The key in the app is Supabase's **publishable** key and is meant to be public.
+  Never add a `service_role` or secret key to this repository.
+- Security comes from the database rules. Any new table needs row level security and explicit grants.
+- Pass user-typed text through `esc()` before showing it.
+- Do not add entry fees, deposits or wagering. Paid-entry prize games are banned in India.
+- If you add or rename a file needed offline, update `FILES` and `CACHE` in `sw.js`.
 
-## Live copy
+## Not built yet
 
-https://ignix-esports-app.vercel.app was uploaded to Vercel by hand. It does not update when this repository changes.
+SMS login, password reset by email, and account self-deletion.

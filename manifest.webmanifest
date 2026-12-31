@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ignix Esports",
   "short_name": "Ignix",
-  "description": "Free Fire MAX tournament app (demo)",
+  "description": "Free-entry Free Fire MAX tournaments",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
