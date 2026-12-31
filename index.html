@@ -6,8 +6,8 @@
 <title>Ignix Esports</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070a09">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="logo-192.png">
+<link rel="apple-touch-icon" href="logo-apple.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ignix">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -51,6 +51,9 @@ input,textarea,select{color:#111827;background:#fff}
 .as{color:var(--g);font-size:14px;margin-bottom:22px;line-height:1.5}
 .res{margin-bottom:-4px}
 .btn:disabled{opacity:.6}
+img.logo{object-fit:cover}
+.hlogo{display:block;width:min(270px,80%);height:auto;margin:0 auto 14px}
+.alogo{display:block;width:150px;height:150px;border-radius:32px;margin:0 auto 18px}
 .pbox{display:flex;align-items:center;border:1.5px solid #111827;border-radius:10px;padding:12px 14px;margin:8px 0 12px}
 .pbox span{font-weight:600;padding-right:12px;border-right:1px solid #e5e7eb;margin-right:12px}
 .pbox input{border:none;outline:none;font-size:16px;width:100%}
@@ -161,10 +164,11 @@ textarea.ain{resize:vertical;min-height:90px}
 
 <div id="land">
 <header class="lh">
-<div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<div class="brand"><img class="logo" src="logo-mark.webp" alt=""><span>Ignix Esports</span></div>
 <button style="font-size:24px" data-act="menu" aria-label="Menu">☰</button>
 </header>
 <section class="hero">
+<img class="hlogo" src="logo-full.webp" width="640" height="470" alt="Ignix Esports logo">
 <div class="badge">✨ India's Best Esports Platform</div>
 <h1>BUILT FOR THE<br>GAMING<br>ECOSYSTEM</h1>
 <p>Join Ignix Esports for the ultimate mobile battle royale experience, designed for skillful players seeking competitive gaming and thrilling tournaments.</p>
@@ -177,7 +181,7 @@ textarea.ain{resize:vertical;min-height:90px}
 <div class="fc"><span>Focus</span><strong>Players first</strong></div>
 </section>
 <footer class="lf">
-<div class="brand"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<div class="brand"><img class="logo" src="logo-mark.webp" alt=""><span>Ignix Esports</span></div>
 <p style="line-height:1.6;margin-top:12px;font-size:13.5px">Ignix Esports is India's premier mobile battle royale platform, offering competitive gaming, thrilling tournaments, and a vibrant community for skillful players. Join us for the ultimate esports experience!</p>
 <div class="fcols">
 <div><h4>LINKS</h4><ul>
@@ -194,7 +198,7 @@ textarea.ain{resize:vertical;min-height:90px}
 
 <div id="login" class="auth hide">
 <button class="back" id="loginBack" data-act="land" aria-label="Back">←</button>
-<div class="ab"><div class="logo">🔥</div><span>Ignix Esports</span></div>
+<img class="alogo" src="logo-badge.webp" width="360" height="360" alt="Ignix Esports">
 <h2 class="at" id="authTitle">Log in</h2>
 <p class="as" id="authSub"></p>
 <form id="authForm" novalidate>

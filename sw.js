@@ -1,6 +1,6 @@
 // Fresh copy when online, saved copy when offline.
-const CACHE = 'ignix-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'ignix-v3';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo-192.png', 'logo-512.png', 'logo-mark.webp', 'logo-full.webp', 'logo-badge.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(keys => Promise.all(keys.filter(k => k.startsWith('ignix-') && k !== CACHE).map(k => caches.delete(k))))
