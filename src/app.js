@@ -147,7 +147,7 @@ function card(m) {
   else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
   else if (!l) { label = 'FULL'; cls = 'jb off'; }
   else label = 'FREE JOIN';
-  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? '4V4' : 'SOLO';
+  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? `${Math.ceil(m.slots / 2)}V${Math.ceil(m.slots / 2)}` : 'SOLO';
   return `<div class="mc">
     <div class="mt"><span>${mode}</span><span>${esc(m.map)}</span><span>${m.slots} SLOTS</span></div>
     <button class="mb" data-act="details" data-id="${m.id}">
