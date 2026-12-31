@@ -213,6 +213,7 @@ declare
   v_code text := nullif(upper(btrim(coalesce(p_code, ''))), '');
 begin
   if not private.is_admin() then raise exception 'Admins only'; end if;
+  if p_category = 'CLASH SQUAD' and p_slots % 2 <> 0 then raise exception 'Clash Squad needs an even number of slots'; end if;
   if v_code is not null and v_code !~ '^[A-Z0-9]{6,12}$' then raise exception 'Private code must be 6 to 12 letters or digits'; end if;
   if v_code is not null and exists (select 1 from public.match_secrets s where s.code = v_code) then raise exception 'That code is already in use'; end if;
   insert into public.matches (category, title, prize, per_kill, slots, starts_at, is_private)

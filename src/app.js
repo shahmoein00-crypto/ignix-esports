@@ -93,8 +93,15 @@ async function load() {
     db('tickets?select=*,profiles(name,ign)&order=created_at.desc&limit=100')
   ]);
   const admin = adm.length > 0, players = {};
+  const loadedIds = new Set(matches.map(m => m.id));
+  const missingIds = mine.map(e => e.match_id).filter(id => !loadedIds.has(id));
+  let allMatches = matches;
+  if (missingIds.length) {
+    const extra = await db(`matches?id=in.(${missingIds.join(',')})&select=*&order=starts_at.desc`);
+    allMatches = matches.concat(extra).sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at));
+  }
   if (admin) {
-    const open = matches.filter(m => m.status === 'upcoming' || m.status === 'live').map(m => m.id);
+    const open = allMatches.filter(m => m.status === 'upcoming' || m.status === 'live').map(m => m.id);
     if (open.length) (await db(`entries?match_id=in.(${open.join(',')})&select=*&order=created_at.asc&limit=1000`))
       .forEach(e => (players[e.match_id] ||= []).push(e));
   }
@@ -102,7 +109,7 @@ async function load() {
   D = {
     me: me[0] || {id: uid, name: 'Player', ign: '', game_uid: '', team_name: '', team_members: ''},
     admin, players, tickets, board: D.board, loaded: true,
-    matches: matches.slice().reverse(),
+    matches: allMatches.slice().reverse(),
     mine: Object.fromEntries(mine.map(e => [e.match_id, e])),
     secrets: Object.fromEntries(secrets.map(s => [s.match_id, s]))
   };
@@ -111,12 +118,38 @@ const loadBoard = async p => { D.board[p] = await rpc('leaderboard', {p_days: {w
 
 /* reload from the server, then redraw; forms are left alone unless an action asks for it */
 const LIVE = ['home', 'matches', 'board', 'profile'];
-async function refresh(force) {
+function saveAdminDrafts(skip = []) {
+  const drafts = {ids: {}, res: {}};
+  document.querySelectorAll('#view input[id], #view select[id], #view textarea[id]').forEach(el => {
+    if (!skip.includes(el.id) && el.value !== el.defaultValue) drafts.ids[el.id] = el.value;
+  });
+  document.querySelectorAll('#view .res[data-entry]').forEach(row => {
+    const id = row.dataset.entry;
+    if (skip.includes('res-' + id)) return;
+    const k = row.querySelector('.k')?.value || '', p = row.querySelector('.p')?.value || '';
+    if (k || p) drafts.res[id] = {k, p};
+  });
+  return drafts;
+}
+function restoreAdminDrafts(drafts) {
+  Object.entries(drafts.ids).forEach(([id, v]) => { const el = $(id); if (el) el.value = v; });
+  Object.entries(drafts.res).forEach(([id, v]) => {
+    const row = document.querySelector(`#view .res[data-entry="${id}"]`);
+    if (!row) return;
+    if (row.querySelector('.k')) row.querySelector('.k').value = v.k;
+    if (row.querySelector('.p')) row.querySelector('.p').value = v.p;
+  });
+}
+async function refresh(force, skipDrafts = []) {
+  const keepDrafts = force && route === 'admin' ? saveAdminDrafts(skipDrafts) : null;
   try {
     await load();
     if (route === 'board') await loadBoard(period);
   } catch (e) { if (session) toast(e.message); }
-  if (screen === 'main' && D.loaded && (force || LIVE.includes(route))) render();
+  if (screen === 'main' && D.loaded && (force || LIVE.includes(route))) {
+    render();
+    if (keepDrafts && route === 'admin') restoreAdminDrafts(keepDrafts);
+  }
 }
 
 /* ---------- helpers ---------- */
@@ -147,7 +180,7 @@ function card(m) {
   else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
   else if (!l) { label = 'FULL'; cls = 'jb off'; }
   else label = 'FREE JOIN';
-  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? `${Math.ceil(m.slots / 2)}V${Math.ceil(m.slots / 2)}` : 'SOLO';
+  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? (m.slots % 2 === 0 ? `${m.slots / 2}V${m.slots / 2}` : 'CS') : 'SOLO';
   return `<div class="mc">
     <div class="mt"><span>${mode}</span><span>${esc(m.map)}</span><span>${m.slots} SLOTS</span></div>
     <button class="mb" data-act="details" data-id="${m.id}">
@@ -351,9 +384,10 @@ const POLICY = {
 /* ---------- actions ---------- */
 const A = {
   download: () => { download(); },   // not awaited, so an unanswered install prompt cannot lock the button
+  openLogin: () => { closeSheet(); if (session) enter(); else { setAuth('login'); show('login'); } },
   land: () => show('land'),
   top: () => window.scrollTo({top: 0, behavior: 'smooth'}),
-  menu: () => sheet(`<h3>Menu</h3><button class="mit" data-act="download"><span>Download App</span><span>›</span></button>${Object.entries(POLICY).map(([k, [t]]) => `<button class="mit" data-act="policy" data-v="${k}"><span>${esc(t)}</span><span>›</span></button>`).join('')}`),
+  menu: () => sheet(`<h3>Menu</h3><button class="mit" data-act="openLogin"><span>${session ? 'Open App' : 'Log in / Sign up'}</span><span>›</span></button><button class="mit" data-act="download"><span>Download App</span><span>›</span></button>${Object.entries(POLICY).map(([k, [t]]) => `<button class="mit" data-act="policy" data-v="${k}"><span>${esc(t)}</span><span>›</span></button>`).join('')}`),
   policy: d => sheet(`<h3>${esc(POLICY[d.v][0])}</h3><p>${POLICY[d.v][1]}</p>`),
   close: closeSheet,
   swapAuth: () => setAuth(authMode === 'login' ? 'signup' : 'login'),
@@ -415,19 +449,20 @@ const A = {
     await refresh(true); toast('Sent to the organiser');
   },
   create: async () => {
-    const title = val('a-title'), time = val('a-time'), code = val('a-code').toUpperCase();
+    const title = val('a-title'), time = val('a-time'), code = val('a-code').toUpperCase(), cat = val('a-cat');
     const prize = whole(val('a-prize') || '0'), kill = whole(val('a-kill') || '0'), slots = whole(val('a-slots'));
     if (!title || !time) return toast('Add a title, date and time');
     if (Number.isNaN(prize) || Number.isNaN(kill) || !(slots >= 2 && slots <= 100)) return toast('Use whole numbers; slots from 2 to 100');
+    if (cat === 'CLASH SQUAD' && slots % 2 !== 0) return toast('Clash Squad needs an even number of slots');
     if (code && !/^[A-Z0-9]{6,12}$/.test(code)) return toast('Private code: 6 to 12 letters or digits');
-    await rpc('create_match', {p_category: val('a-cat'), p_title: title.slice(0, 30), p_prize: prize, p_per_kill: kill, p_slots: slots, p_starts_at: new Date(time).toISOString(), p_code: code});
-    await refresh(true); toast('Match created');
+    await rpc('create_match', {p_category: cat, p_title: title.slice(0, 30), p_prize: prize, p_per_kill: kill, p_slots: slots, p_starts_at: new Date(time).toISOString(), p_code: code});
+    await refresh(true, ['a-title', 'a-cat', 'a-prize', 'a-kill', 'a-slots', 'a-time', 'a-code']); toast('Match created');
   },
-  room: async d => { await saveRoom(d.id); await refresh(true); toast('Room details saved'); },
+  room: async d => { await saveRoom(d.id); await refresh(true, ['room-' + d.id, 'pass-' + d.id]); toast('Room details saved'); },
   live: async d => {
     await saveRoom(d.id);
     await change('PATCH', `matches?id=eq.${d.id}&status=eq.upcoming`, {status: 'live'});
-    await refresh(true); toast('Match is live');
+    await refresh(true, ['room-' + d.id, 'pass-' + d.id]); toast('Match is live');
   },
   result: async d => {
     const rows = [...document.querySelectorAll(`[data-match="${d.id}"] .res`)].map(r => ({
@@ -435,7 +470,7 @@ const A = {
     }));
     if (rows.some(r => Number.isNaN(r.kills) || Number.isNaN(r.prize))) return toast('Use whole numbers for kills and prizes');
     await rpc('publish_result', {p_match_id: Number(d.id), p_results: rows});
-    await refresh(true); toast('Result published');
+    await refresh(true, rows.map(r => 'res-' + r.entry_id)); toast('Result published');
   },
   cancel: async (d, el) => {
     if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Tap again'; return; }
@@ -451,7 +486,7 @@ const A = {
     const reply = val('rep-' + d.id);
     if (!reply) return toast('Write a reply first');
     await change('PATCH', `tickets?id=eq.${d.id}`, {reply});
-    await refresh(true); toast('Reply sent');
+    await refresh(true, ['rep-' + d.id]); toast('Reply sent');
   }
 };
 const saveRoom = id => change('PATCH', `match_secrets?match_id=eq.${id}`, {room_id: val('room-' + id), room_pass: val('pass-' + id)});
