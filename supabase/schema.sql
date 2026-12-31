@@ -16,7 +16,7 @@ create table public.admins (
 
 create table public.matches (
   id bigint generated always as identity (start with 1001) primary key,
-  category text not null check (category in ('SOLO BR','SOLO PER KILL','DUO PER KILL','LONE WOLF')),
+  category text not null check (category in ('SOLO BR','CLASH SQUAD','SOLO PER KILL','DUO PER KILL','LONE WOLF')),
   title text not null check (char_length(title) between 1 and 30),
   prize int not null default 0 check (prize between 0 and 100000),
   per_kill int not null default 0 check (per_kill between 0 and 10000),

@@ -4,7 +4,7 @@
 const SB_URL = 'https://kmniisryvuzesorrecrd.supabase.co';
 const SB_KEY = 'sb_publishable_cI7zt9yFSOhO_yepITuHzA_dDDyMvG0';
 const SKEY = 'ignix_session_v1';
-const CATS = ['SOLO BR','SOLO PER KILL','DUO PER KILL','LONE WOLF'];
+const CATS = ['SOLO BR','CLASH SQUAD','SOLO PER KILL','DUO PER KILL','LONE WOLF'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const val = id => ($(id)?.value ?? '').trim();
@@ -147,7 +147,7 @@ function card(m) {
   else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
   else if (!l) { label = 'FULL'; cls = 'jb off'; }
   else label = 'FREE JOIN';
-  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : 'SOLO';
+  const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? '4V4' : 'SOLO';
   return `<div class="mc">
     <div class="mt"><span>${mode}</span><span>${esc(m.map)}</span><span>${m.slots} SLOTS</span></div>
     <button class="mb" data-act="details" data-id="${m.id}">
@@ -472,6 +472,8 @@ document.addEventListener('click', e => {
   if (e.target.id === 'sheet') closeSheet();
 });
 $('authForm').addEventListener('submit', e => { e.preventDefault(); if (!$('authBtn').disabled) submitAuth(); });
+// Clash Squad is 4 against 4, so a match holds 8 players.
+document.addEventListener('change', e => { if (e.target.id === 'a-cat') $('a-slots').value = e.target.value === 'CLASH SQUAD' ? '8' : '48'; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 /* keep match lists fresh while the app is open */
