@@ -4,13 +4,13 @@ Installable web app (PWA) for free-entry Free Fire MAX tournaments, with real ac
 
 ## Files
 
-- `index.html`: the built app that is served (landing page, styles and script)
-- `src/app.js`: readable copy of the app's script (the same code, inside `index.html`)
+- `index.html`: the landing page, login screen, app shell and styles (loads `src/app.js`)
+- `src/app.js`: the app's script
 - `manifest.webmanifest`, `sw.js`, icons: installing and offline start
 - `supabase/schema.sql`: tables, security rules and server functions, as applied to the database
 - `netlify.toml`: Netlify static-site settings
 
-No build step and no packages. If you edit the script, edit it inside `index.html` and keep `src/app.js` the same.
+No build step and no packages.
 
 ## How it works
 
