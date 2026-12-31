@@ -65,7 +65,7 @@ async function change(method, path, body) {
 const blank = () => ({me: null, admin: false, matches: [], mine: {}, players: {}, secrets: {}, tickets: [], board: {}, loaded: false});
 let D = blank();
 let screen = 'land', route = 'home', stack = [];
-let cat = 'SOLO BR', openOnly = false, mtab = 'upcoming', period = 'week';
+let cat = 'SOLO BR', esportsMode = false, etab = 'upcoming', mtab = 'upcoming', period = 'week';
 let authMode = 'login', toastTimer = null, privateMatch = null, privateCode = '';
 
 function show(id) {
@@ -117,7 +117,7 @@ async function load() {
 const loadBoard = async p => { D.board[p] = await rpc('leaderboard', {p_days: {week: 7, month: 30, all: null}[p]}); };
 
 /* reload from the server, then redraw; forms are left alone unless an action asks for it */
-const LIVE = ['home', 'matches', 'board', 'profile'];
+const LIVE = ['home', 'matches', 'board', 'profile', 'tokens'];
 function saveAdminDrafts(skip = []) {
   const drafts = {ids: {}, res: {}};
   document.querySelectorAll('#view input[id], #view select[id], #view textarea[id]').forEach(el => {
@@ -166,27 +166,29 @@ const prizeText = m => [m.prize ? `₹${m.prize} pool` : '', m.per_kill ? `₹${
 const empty = (h, p) => `<div class="empty"><h4>${h}</h4><p>${p}</p></div>`;
 const head = title => `<div class="subh"><button class="back" data-act="back" aria-label="Back">←</button>${title}</div>`;
 const menuItem = (label, r) => `<button class="mit" data-act="nav" data-r="${r}"><span>${label}</span><span>›</span></button>`;
+const coin = (n, lg) => `<span class="coin${lg ? ' lg' : ''}">C</span>${esc(n)}`;
 const topbar = toggle => `<div class="top">
   <button class="ui" data-act="nav" data-r="profile">${av(D.me.name)}<span><small>Welcome back</small><strong>${esc(D.me.name)}</strong></span></button>
-  <div class="tc">${toggle ? `<button class="esp" data-act="toggleOpen" aria-pressed="${openOnly}">Open only<span class="sw ${openOnly ? 'on' : ''}"></span></button>` : ''}
-  <button class="wb" data-act="reload" aria-label="Refresh">🔄</button></div></div>`;
+  <div class="tc">${toggle ? `<button class="esp ${esportsMode ? 'on' : ''}" data-act="toggleEsports" aria-pressed="${esportsMode}">Esports<span class="sw ${esportsMode ? 'on' : ''}"></span></button>` : ''}
+  <button class="wb" data-act="nav" data-r="tokens" aria-label="Tokens" title="Tokens">🪙</button></div></div>`;
 
 function card(m) {
   const j = D.mine[m.id], l = left(m);
   let label, cls = 'jb';
   if (m.status === 'cancelled') { label = 'CANCELLED'; cls = 'jb off'; }
-  else if (m.status === 'done') { label = j ? (j.prize ? `WON ₹${j.prize}` : 'PLAYED') : 'ENDED'; cls = j ? 'jb done' : 'jb off'; }
+  else if (m.status === 'done') { label = j ? (j.prize ? `WON ${j.prize}` : 'PLAYED') : 'ENDED'; cls = j ? 'jb done' : 'jb off'; }
   else if (j) { label = '✓ JOINED'; cls = 'jb done'; }
   else if (m.status === 'live') { label = 'LIVE'; cls = 'jb off'; }
   else if (!l) { label = 'FULL'; cls = 'jb off'; }
   else label = 'FREE JOIN';
   const mode = m.category.startsWith('DUO') ? 'DUO' : m.category === 'LONE WOLF' ? '1V1' : m.category === 'CLASH SQUAD' ? (m.slots % 2 === 0 ? `${m.slots / 2}V${m.slots / 2}` : 'CS') : 'SOLO';
+  const pool = m.prize ? `<span class="pa" style="display:inline-flex;align-items:center;gap:5px">${coin(m.prize)}</span>${m.per_kill ? `<span>· ${m.per_kill}/kill</span>` : ''}` : m.per_kill ? `<span class="pa">${m.per_kill}/kill</span>` : `<span class="pa">Practice</span>`;
   return `<div class="mc">
     <div class="mt"><span>${mode}</span><span>${esc(m.map)}</span><span>${m.slots} SLOTS</span></div>
     <button class="mb" data-act="details" data-id="${m.id}">
       <span class="mi">
         <span class="mtitle">FREE FIRE MAX - ${esc(m.title)}</span>
-        <span class="pr"><span class="pa">${prizeText(m)}</span></span>
+        <span class="pr"><span>PRIZE POOL</span>${pool}</span>
         <span class="pb"><span class="pf" style="width:${Math.min(100, Math.round(m.filled / m.slots * 100))}%"></span></span>
         <span class="mf"><span>📋 #IGX${m.id}</span><span class="red">${l ? `${l} ${l === 1 ? 'spot' : 'spots'} left` : 'Full'}</span></span>
       </span>
@@ -196,10 +198,40 @@ function card(m) {
   </div>`;
 }
 
+function scrimCard(m) {
+  const j = D.mine[m.id], l = left(m);
+  const label = m.status === 'cancelled' ? 'Cancelled' : j ? '✓ Joined' : m.status === 'live' ? 'Live' : !l ? 'Full' : 'Register';
+  const cls = j ? 'pill-btn done' : (m.status !== 'upcoming' || !l) ? 'pill-btn off' : 'pill-btn';
+  const mode = m.category === 'CLASH SQUAD' ? 'SQUAD' : m.category.startsWith('DUO') ? 'DUO' : 'SOLO';
+  return `<div class="scrim">
+    <div class="scrim-art" data-act="details" data-id="${m.id}" role="button" tabindex="0"><span>${esc(m.map)} · #IGX${m.id}</span><strong>${esc(m.title)}</strong></div>
+    <div class="scrim-body">
+      <div class="scrim-top"><div class="mt" style="margin:0"><span>${mode}</span><span>1 MATCH</span></div><span class="muted">📅 ${when(m.starts_at)}</span></div>
+      <div class="mtitle" style="margin-bottom:0">FREE FIRE - ${esc(m.title)}</div>
+      <div class="scrim-stats">
+        <div class="scrim-nums">
+          <div><small>ENTRY</small><strong>FREE</strong></div>
+          <div><small>PRIZE POOL</small><strong style="color:var(--p)">${m.prize ? coin(m.prize) : 'Practice'}</strong></div>
+        </div>
+        <button class="${cls}" data-act="join" data-id="${m.id}">${label}</button>
+      </div>
+      <span class="pb"><span class="pf" style="width:${Math.min(100, Math.round(m.filled / m.slots * 100))}%"></span></span>
+      <div class="mf"><span>${m.filled}/${m.slots} joined</span><span class="red">${l ? `${l} ${l === 1 ? 'slot' : 'slots'} left` : 'Full'}</span></div>
+    </div>
+  </div>`;
+}
+
 /* ---------- views ---------- */
 const V = {
   home() {
-    const list = D.matches.filter(m => m.category === cat && !m.is_private && (m.status === 'upcoming' || m.status === 'live') && (!openOnly || (m.status === 'upcoming' && left(m) > 0)));
+    if (esportsMode) {
+      const list = D.matches.filter(m => !m.is_private && m.status === etab && ['CLASH SQUAD', 'DUO PER KILL'].includes(m.category));
+      return topbar(true) +
+        `<div class="lh2">${[['upcoming','Upcoming'],['live','Live']].map(([k, n]) => `<button class="tab ${k === etab ? 'act' : ''}" data-act="etab" data-v="${k}">${n}</button>`).join('')}</div>
+        <button class="team-banner" data-act="nav" data-r="team"><span class="tb-ico">👥</span><span style="flex:1"><strong>Create your team</strong><small>Team name and up to 4 players to register for scrims</small></span><span style="color:var(--g);font-size:20px">›</span></button>
+        <div class="list">${list.map(scrimCard).join('') || empty('No esports scrims here yet', D.admin ? 'Create a Clash Squad or Duo match from Profile → Admin panel.' : 'New squad scrims appear here as soon as the organiser adds them.')}</div>`;
+    }
+    const list = D.matches.filter(m => m.category === cat && !m.is_private && (m.status === 'upcoming' || m.status === 'live'));
     return topbar(true) + `<div class="tabs">${CATS.map(c => `<button class="tab ${c === cat ? 'act' : ''}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div>
       <div class="list">${list.map(card).join('') || empty('No matches here yet', D.admin ? 'Create one from Profile → Admin panel.' : 'New tournaments appear here as soon as the organiser adds them.')}</div>`;
   },
@@ -214,22 +246,45 @@ const V = {
     const tabs = `<div class="lh2">${[['week','Weekly'],['month','Monthly'],['all','All time']].map(([k, n]) => `<button class="tab ${k === period ? 'act' : ''}" data-act="period" data-v="${k}">${n}</button>`).join('')}</div>`;
     if (!rows) return topbar(false) + tabs + empty('Loading…', '');
     if (!rows.length) return topbar(false) + tabs + empty('No results yet', 'Rankings appear after a match result is published.');
-    const score = r => `${r.prize ? `₹${r.prize} · ` : ''}${r.kills} kills`;
+    const score = r => `${r.prize ? `${r.prize} tokens · ` : ''}${r.kills} kills`;
     const pod = i => rows[i] ? `<div class="pu">${i === 0 ? '<span>👑</span>' : `<span>#${i + 1}</span>`}${av(rows[i].name, i === 0 ? 72 : 58)}<strong>${esc(rows[i].name)}${rows[i].is_you ? ' (You)' : ''}</strong><span style="color:var(--grn)">${score(rows[i])}</span></div>` : '<div class="pu"></div>';
-    return topbar(false) + tabs + `<div class="pod"><b>Top players</b><div class="muted">By prize money, then kills</div>
+    return topbar(false) + tabs + `<div class="pod"><b>Top players</b><div class="muted">By tokens earned, then kills</div>
       <div class="pr2">${pod(1)}${pod(0)}${pod(2)}</div>
       ${rows.slice(3).map((r, i) => `<div class="rk"><b>${i + 4}</b>${av(r.name, 34)}<div>${esc(r.name)}${r.is_you ? ' (You)' : ''}<small>${score(r)}</small></div></div>`).join('')}</div>`;
   },
+  tokens() {
+    const joined = Object.values(D.mine);
+    const total = joined.reduce((a, e) => a + e.prize, 0);
+    const kills = joined.reduce((a, e) => a + e.kills, 0);
+    const history = joined.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).map(e => {
+      const m = find(e.match_id);
+      const title = m ? `#IGX${m.id} · ${esc(m.title)}` : `Match #IGX${e.match_id}`;
+      const status = m ? m.status : 'played';
+      return `<div class="tk-row"><div><strong>${title}</strong><small>${status} · ${e.kills} kills · ${when(e.created_at)}</small></div><span class="tk-amt ${e.prize ? '' : 'zero'}">${e.prize ? `+${e.prize}` : '0'}</span></div>`;
+    }).join('');
+    return head('Tokens') +
+      `<div class="wc"><div class="muted" style="font-weight:700;letter-spacing:.04em">TOTAL TOKENS</div>
+        <div class="tk-big">${coin(total, true)}</div>
+        <div class="tk-grid">
+          <div>Earned<strong>${coin(total)}</strong></div>
+          <div>Kills<strong>${kills}</strong></div>
+          <div>Matches<strong>${joined.length}</strong></div>
+        </div></div>
+      <div class="wc"><div class="note" style="margin:0">Every tournament is <b>free to enter</b>. Ignix Esports does not accept UPI deposits, entry fees, or cash withdrawals. Tokens shown here are non-cash rewards tracked from match results.</div></div>
+      <div class="ml">${menuItem('📊 Leaderboard','board')}${menuItem('❓ Customer Support','support')}</div>
+      <div class="wc"><b>Activity history</b>${history || `<div class="muted" style="margin-top:8px">No matches played yet. Join a free tournament to start earning tokens.</div>`}</div>`;
+  },
   profile() {
     const u = D.me, joined = Object.values(D.mine);
+    const tokens = joined.reduce((a, e) => a + e.prize, 0);
     return head('Profile') + `<div class="prof">${av(u.name, 78)}<div class="pn">${esc(u.name)}</div><div class="pt">${u.ign ? esc(u.ign) : 'No in-game name yet'}</div><div class="pp">✉️ ${esc(session?.email)}</div></div>
       <div class="bg">
+        <button class="bb" data-act="nav" data-r="tokens"><small>Total tokens</small><span class="v">${coin(tokens)}</span></button>
         <button class="bb" data-act="nav" data-r="matches"><small>Matches joined</small><span class="v">${joined.length}</span></button>
-        <button class="bb" data-act="nav" data-r="board"><small>Prizes won</small><span class="v">₹${joined.reduce((a, e) => a + e.prize, 0)}</span></button>
       </div>
-      <div class="ml">${menuItem('👤 Account Settings','settings')}${menuItem('👥 My Esports Team','team')}${menuItem('🏆 Join Private Tournament','private')}${menuItem('❓ Customer Support','support')}</div>
+      <div class="ml">${menuItem('👤 Account Settings','settings')}${menuItem('👥 My Esports Team','team')}${menuItem('🏆 Join Private Tournament','private')}${menuItem('🪙 Tokens & History','tokens')}${menuItem('❓ Customer Support','support')}</div>
       <div class="ml">${D.admin ? menuItem('🛠 Admin panel','admin') : ''}<button class="mit" data-act="logout"><span>🚪 Log out</span><span>›</span></button></div>
-      <p class="muted" style="text-align:center">Version 2.0.0</p>`;
+      <p class="muted" style="text-align:center">Version 2.1.0</p>`;
   },
   settings() {
     const u = D.me;
@@ -401,7 +456,8 @@ const A = {
   back: () => { route = stack.pop() || 'home'; render(); window.scrollTo(0, 0); refresh(); },
   reload: async () => { await refresh(); toast('Updated'); },
   cat: d => { cat = d.v; render(); },
-  toggleOpen: () => { openOnly = !openOnly; render(); },
+  toggleEsports: () => { esportsMode = !esportsMode; render(); },
+  etab: d => { etab = d.v; render(); },
   mtab: d => { mtab = d.v; render(); },
   period: async d => { period = d.v; render(); await refresh(); },
   details: d => details(d.id),
