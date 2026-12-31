@@ -241,27 +241,5 @@ textarea.ain{resize:vertical;min-height:90px}
 <div id="toast" class="hide" role="status"></div>
 
 <script src="src/app.js" defer></script>
-
-
-<!-- Free demo wallet only: demo coins have no cash value. No buying, deposits, entry fees, wagering or withdrawals. -->
-<section id="demoWallet" aria-label="Free demo coin wallet" style="margin:16px;padding:16px;border:1px solid #444;border-radius:12px;background:#141414;color:#fff;font-family:sans-serif">
-  <h2 style="margin:0 0 8px">Free Demo Wallet</h2>
-  <p style="margin:0 0 8px">Demo coins only - no real money, no buying, no withdrawal and no cash value.</p>
-  <p style="margin:0 0 12px">Balance: <strong id="demoCoins">100</strong> demo coins</p>
-  <button type="button" id="claimDemoCoins">Claim +10 free demo coins</button>
-  <button type="button" id="resetDemoCoins">Reset demo balance</button>
-</section>
-<script>
-(function () {
-  var key = 'ignix_demo_coins';
-  var balance = parseInt(localStorage.getItem(key) || '100', 10);
-  if (isNaN(balance) || balance < 0) balance = 100;
-  var el = document.getElementById('demoCoins');
-  function save() { el.textContent = balance; localStorage.setItem(key, String(balance)); }
-  document.getElementById('claimDemoCoins').addEventListener('click', function () { balance += 10; save(); });
-  document.getElementById('resetDemoCoins').addEventListener('click', function () { balance = 100; save(); });
-  save();
-})();
-</script>
 </body>
 </html>
