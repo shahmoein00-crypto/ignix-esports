@@ -251,3 +251,16 @@ revoke all on function public.join_match(bigint, text, text, text), public.find_
   public.create_match(text, text, int, int, int, timestamptz, text), public.publish_result(bigint, jsonb) from public, anon;
 grant execute on function public.join_match(bigint, text, text, text), public.find_private(text), public.leaderboard(int),
   public.create_match(text, text, int, int, int, timestamptz, text), public.publish_result(bigint, jsonb) to authenticated;;
+
+-- confirm_new_emails_automatically
+create function private.confirm_email() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.email is not null and new.email_confirmed_at is null then
+    new.email_confirmed_at := now();
+  end if;
+  return new;
+end $$;
+revoke all on function private.confirm_email() from public, anon, authenticated;
+create trigger confirm_email_on_signup before insert on auth.users
+  for each row execute function private.confirm_email();

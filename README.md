@@ -15,7 +15,8 @@ No build step and no packages. If you edit the script, edit it inside `index.htm
 ## How it works
 
 - In a browser: a landing page with a **Download App** button. Installed: opens straight into login or the app.
-- Login: email and password (Supabase Auth). "Confirm email" must be off, because no email service is set up.
+- Login: email and password (Supabase Auth). No email service is set up, so a database trigger
+  (`confirm_email_on_signup`) marks new accounts as confirmed. Email addresses are not verified.
 - Organiser: an account listed in the `public.admins` table gets Profile → Admin panel.
 - Entry is always free. The app takes no payments. Prizes, if any, are paid by the organiser outside the app.
 

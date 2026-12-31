@@ -284,7 +284,8 @@ function setAuth(mode) {
   $('swapBtn').textContent = up ? 'Log in' : 'Create account';
   $('autherr').textContent = '';
 }
-const NOT_READY = 'Sign-up is not switched on yet. The organiser needs to turn off “Confirm email” in Supabase.';
+const NOT_READY = 'Sign-up is not available right now. Please try again later.';
+const TAKEN = 'That email already has an account. Tap Log in instead.';
 async function submitAuth() {
   const email = val('em').toLowerCase(), password = $('pw').value, name = val('rname'), up = authMode === 'signup';
   const err = m => { $('autherr').textContent = m; };
@@ -296,13 +297,13 @@ async function submitAuth() {
     const d = up
       ? await http('/auth/v1/signup', {method: 'POST', body: {email, password, data: {name: name.slice(0, 24)}}})
       : await http('/auth/v1/token?grant_type=password', {method: 'POST', body: {email, password}});
-    if (!d?.access_token) return err(NOT_READY);
+    if (!d?.access_token) return err(TAKEN);   // the server hides whether an address is registered
     keep(d); $('pw').value = '';
     await enter();
   } catch (e) {
     err({
       invalid_credentials: 'Wrong email or password.',
-      user_already_exists: 'That email already has an account. Log in instead.',
+      user_already_exists: TAKEN, over_request_rate_limit: 'Too many tries. Wait a minute and try again.',
       email_address_not_authorized: NOT_READY, over_email_send_rate_limit: NOT_READY, email_not_confirmed: NOT_READY
     }[e.code] || e.message);
   } finally { $('authBtn').disabled = false; }
