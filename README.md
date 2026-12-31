@@ -32,3 +32,10 @@ No build step and no packages.
 ## Not built yet
 
 SMS login, password reset by email, and account self-deletion.
+
+
+## Free demo wallet
+
+`index.html` includes a free demo coin wallet. The balance is stored only in the browser's `localStorage` under `ignix_demo_coins` (starts at 100; "Claim +10" and reset buttons). Demo coins have no cash value: there is no buying, deposit, entry fee, wagering or withdrawal, in line with the warning above.
+
+Backend note: `localStorage` is per-device and user-editable, so it is not a real wallet. If shared, persistent demo balances are ever needed, a real backend is required - use Supabase (a table with row level security, explicit grants and server-side functions that validate every balance change; never trust a balance sent by the client, and never put a `service_role` key in this repo). Keep coins non-cash and free.
